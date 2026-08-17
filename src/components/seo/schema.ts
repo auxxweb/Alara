@@ -1,0 +1,123 @@
+import { contact, SITE_URL } from '@/data/contact'
+
+export const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['BeautySalon', 'LocalBusiness'],
+  name: contact.businessName,
+  alternateName: 'ALARA',
+  image: [
+    `${SITE_URL}/images/salon/storefront-hero.png`,
+    `${SITE_URL}/images/brand/alara-logo-full.png`,
+  ],
+  logo: `${SITE_URL}/images/brand/alara-logo-mark.png`,
+  url: SITE_URL,
+  telephone: contact.phoneTel,
+  email: contact.email,
+  foundingDate: String(contact.since),
+  priceRange: '₹₹',
+  description:
+    'ALARA Beauty Parlour & Wellness Centre is a premium beauty salon on MG Road, Kasaragod — bridal makeup, hair treatments, facials, nails, waxing and wellness since 2017. Trusted for personal care and a calm, professional experience.',
+  slogan: contact.tagline,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Mariyam Trade Centre, 2nd Floor, Opposite Head Post Office, MG Road',
+    addressLocality: 'Kasaragod',
+    addressRegion: 'Kerala',
+    postalCode: '671121',
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 12.4996,
+    longitude: 74.9869,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'Kasaragod',
+  },
+  hasMap: contact.links.googleMaps,
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ],
+    opens: '10:00',
+    closes: '18:30',
+  },
+  sameAs: [
+    contact.links.instagram,
+    contact.links.facebook,
+    contact.links.googleBusiness,
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: contact.phoneTel,
+    contactType: 'customer service',
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Malayalam'],
+  },
+}
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  }
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path}`,
+    })),
+  }
+}
+
+export function articleSchema(post: {
+  title: string
+  excerpt: string
+  date: string
+  image: string
+  slug: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    image: post.image,
+    author: {
+      '@type': 'Organization',
+      name: contact.businessName,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: contact.businessName,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/images/brand/alara-logo-full.png`,
+      },
+    },
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+  }
+}
