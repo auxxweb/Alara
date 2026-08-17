@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap URL is rewritten at build time for GitHub Pages when VITE_SITE_URL is set.
-Sitemap: https://auxxweb.github.io/Alara/sitemap.xml
+Sitemap: https://auxxweb.github.io/sitemap.xml

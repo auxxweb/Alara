@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:gh": "VITE_BASE_PATH=/Alara/ VITE_SITE_URL=https://auxxweb.github.io/Alara tsc -b && VITE_BASE_PATH=/Alara/ VITE_SITE_URL=https://auxxweb.github.io/Alara vite build",
+    "build:root": "VITE_BASE_PATH=/ VITE_SITE_URL=https://auxxweb.github.io tsc -b && VITE_BASE_PATH=/ VITE_SITE_URL=https://auxxweb.github.io vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "preview:gh": "npm run build:gh && vite preview --base /Alara/"
+    "preview:gh": "npm run build:gh && vite preview --base /Alara/",
+    "preview:root": "npm run build:root && vite preview --base /"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

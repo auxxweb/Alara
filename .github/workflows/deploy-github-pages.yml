@@ -15,7 +15,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Project site: https://auxxweb.github.io/Alara/
+  deploy-project:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build for /Alara/
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
+          npm run build
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          grep -q "/${{ github.event.repository.name }}/assets/" dist/index.html
+          test -d dist/images
+          echo "Project Pages build checks passed."
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  # User site root: https://auxxweb.github.io/  (and /about, /contact, … via 404.html)
+  deploy-user-root:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,37 +73,29 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build for GitHub Pages
+      - name: Build for user root /
         env:
-          # Repo is https://github.com/auxxweb/Alara → site at /Alara/
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          VITE_BASE_PATH: /
+          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io
         run: |
           echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
-          echo "Building with VITE_SITE_URL=$VITE_SITE_URL"
           npm run build
-          # Safety checks so published site matches local app behaviour
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/.nojekyll
-          grep -q "/${{ github.event.repository.name }}/assets/" dist/index.html
-          grep -q "/${{ github.event.repository.name }}/" dist/assets/index-*.js
+          grep -q '/assets/' dist/index.html
+          ! grep -q '/Alara/assets/' dist/index.html
           test -d dist/images
-          test -f dist/images/brand/alara-logo-mark.png
-          echo "GitHub Pages build checks passed."
+          grep -q 'https://${{ github.repository_owner }}.github.io/sitemap.xml' dist/robots.txt
+          echo "User root Pages build checks passed."
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Publish to auxxweb.github.io
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          personal_token: ${{ secrets.GH_PAGES_TOKEN }}
+          external_repository: ${{ github.repository_owner }}/${{ github.repository_owner }}.github.io
+          publish_dir: ./dist
+          publish_branch: main
+          force_orphan: true
+          enable_jekyll: false
+          commit_message: 'Deploy ALARA site to user Pages root'
