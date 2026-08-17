@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:gh": "tsc -b && vite build && cp dist/index.html dist/404.html",
+    "build:gh": "VITE_BASE_PATH=/Alara/ VITE_SITE_URL=https://auxxweb.github.io/Alara tsc -b && VITE_BASE_PATH=/Alara/ VITE_SITE_URL=https://auxxweb.github.io/Alara vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:gh": "npm run build:gh && vite preview --base /Alara/"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

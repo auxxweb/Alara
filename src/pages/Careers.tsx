@@ -55,7 +55,7 @@ export default function Careers() {
       <section className="section-pad bg-ivory py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
           <ButtonLink
-            to="#apply"
+            to="/careers#apply"
             trackName="careers_apply_anchor"
             showArrow
           >
@@ -136,7 +136,7 @@ export default function Careers() {
           </p>
           <div className="mt-8">
             <ButtonLink
-              to="#apply"
+              to="/careers#apply"
               variant="gold"
               showArrow
               trackName="careers_cta_apply"

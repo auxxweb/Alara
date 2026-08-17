@@ -30,15 +30,24 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build
+      - name: Build for GitHub Pages
         env:
-          # Project Pages URL: https://<user>.github.io/<repo>/
+          # Repo is https://github.com/auxxweb/Alara → site at /Alara/
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-        run: npm run build
-
-      - name: SPA fallback (404.html)
-        run: cp dist/index.html dist/404.html
+        run: |
+          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
+          echo "Building with VITE_SITE_URL=$VITE_SITE_URL"
+          npm run build
+          # Safety checks so published site matches local app behaviour
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          grep -q "/${{ github.event.repository.name }}/assets/" dist/index.html
+          grep -q "/${{ github.event.repository.name }}/" dist/assets/index-*.js
+          test -d dist/images
+          test -f dist/images/brand/alara-logo-mark.png
+          echo "GitHub Pages build checks passed."
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

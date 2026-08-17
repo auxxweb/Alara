@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.alarabeauty.com/sitemap.xml
+# Sitemap URL is rewritten at build time for GitHub Pages when VITE_SITE_URL is set.
+Sitemap: https://auxxweb.github.io/Alara/sitemap.xml
