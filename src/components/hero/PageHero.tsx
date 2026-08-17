@@ -28,8 +28,17 @@ export function PageHero({
         className="absolute inset-0 h-full w-full object-cover"
         aria-hidden
       />
+      {/* Darker scrim so title + description stay readable over bright photos */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-burgundy-deep/80 via-burgundy/60 to-cream"
+        className="absolute inset-0 bg-burgundy-deep/55"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-burgundy-deep/90 via-burgundy-deep/75 to-burgundy-deep/88"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-burgundy-deep/50 via-transparent to-burgundy-deep/35"
         aria-hidden
       />
       <div className="relative section-pad w-full max-w-5xl pb-12 pt-28 sm:pb-16 sm:pt-32 md:pb-20 md:pt-40">
@@ -38,9 +47,9 @@ export function PageHero({
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="heading-page text-balance text-ivory">{title}</h1>
+        <h1 className="heading-page text-balance text-ivory drop-shadow-sm">{title}</h1>
         {subtitle ? (
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ivory/80 sm:mt-5 sm:text-base md:text-lg">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ivory/95 sm:mt-5 sm:text-base md:text-lg">
             {subtitle}
           </p>
         ) : null}

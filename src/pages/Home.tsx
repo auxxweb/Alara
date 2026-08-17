@@ -137,8 +137,9 @@ function LuxuryHero({ onBook }: { onBook: () => void }) {
       className="relative isolate flex h-[88dvh] min-h-[520px] max-h-[920px] items-end overflow-hidden sm:min-h-[580px] md:h-screen md:max-h-none grain"
     >
       <HeroCarousel />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-burgundy-deep/85 via-burgundy-deep/55 to-burgundy-deep/20" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-burgundy-deep/75 via-transparent to-burgundy-deep/30" />
+      <div className="pointer-events-none absolute inset-0 bg-burgundy-deep/40" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-burgundy-deep/90 via-burgundy-deep/65 to-burgundy-deep/40" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-burgundy-deep/85 via-burgundy-deep/25 to-burgundy-deep/45" />
       <FloralCorner className="pointer-events-none absolute left-0 top-24 hidden h-48 w-48 sm:block md:h-64 md:w-64" tone="gold" />
       <FloralCorner
         className="pointer-events-none absolute bottom-32 right-0 hidden h-40 w-40 rotate-180 sm:block md:h-56 md:w-56"
@@ -166,7 +167,7 @@ function LuxuryHero({ onBook }: { onBook: () => void }) {
         </p>
         <p
           data-hero-reveal
-          className="mt-4 max-w-xl text-sm leading-relaxed text-ivory/80 sm:mt-5 sm:text-base md:text-lg"
+          className="mt-4 max-w-xl text-sm leading-relaxed text-ivory/95 sm:mt-5 sm:text-base md:text-lg"
         >
           Premium hair, skin, makeup and wellness experiences in the heart of
           Kasaragod.
