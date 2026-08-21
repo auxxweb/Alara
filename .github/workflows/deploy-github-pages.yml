@@ -15,9 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Custom domain: https://alarasalon.com / https://www.alarasalon.com
-  # (also served from project Pages once the domain is connected in repo Settings)
-  deploy-project:
+  # https://alarasalon.com / https://www.alarasalon.com (custom domain on this repo)
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -62,46 +61,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-  # Mirror to user site root (same root-base build) for github.io fallback
-  deploy-user-root:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install
-        run: npm ci
-
-      - name: Build for root /
-        env:
-          VITE_BASE_PATH: /
-          VITE_SITE_URL: https://www.alarasalon.com
-          VITE_CUSTOM_DOMAIN: ''
-        run: |
-          echo "Building mirror with VITE_BASE_PATH=$VITE_BASE_PATH"
-          npm run build
-          rm -f dist/CNAME
-          test -f dist/index.html
-          test -f dist/404.html
-          test -f dist/.nojekyll
-          grep -q '/assets/' dist/index.html
-          ! grep -q '/Alara/assets/' dist/index.html
-          echo "User root Pages build checks passed."
-
-      - name: Publish to auxxweb.github.io
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.GH_PAGES_TOKEN }}
-          external_repository: ${{ github.repository_owner }}/${{ github.repository_owner }}.github.io
-          publish_dir: ./dist
-          publish_branch: main
-          force_orphan: true
-          enable_jekyll: false
-          commit_message: 'Deploy ALARA site mirror (no CNAME)'
