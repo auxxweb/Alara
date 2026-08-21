@@ -67,6 +67,15 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={`tel:${contact.phoneTelSecondary}`}
+                  className="inline-flex items-start gap-2.5 hover:text-ivory"
+                >
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-champagne" aria-hidden />
+                  {contact.phoneDisplaySecondary}
+                </a>
+              </li>
+              <li>
+                <a
                   href={`mailto:${contact.email}`}
                   className="inline-flex items-start gap-2.5 break-all hover:text-ivory"
                 >

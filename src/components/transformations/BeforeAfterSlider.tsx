@@ -65,7 +65,7 @@ export function BeforeAfterSlider({
     <figure className={['space-y-3', className].join(' ')}>
       <div
         ref={frameRef}
-        className="relative aspect-[4/5] w-full cursor-ew-resize touch-none overflow-hidden rounded-md bg-burgundy-deep select-none sm:aspect-[16/11] lg:aspect-[16/10]"
+        className="relative mx-auto aspect-[9/16] w-full max-w-md cursor-ew-resize touch-none overflow-hidden rounded-md bg-burgundy-deep select-none sm:aspect-[3/4] sm:max-w-lg"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -75,13 +75,13 @@ export function BeforeAfterSlider({
           src={after}
           alt={altAfter}
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <img
           src={before}
           alt={altBefore}
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         />
 

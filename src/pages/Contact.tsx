@@ -37,12 +37,12 @@ export default function Contact() {
 
       <PageHero
         eyebrow="Visit"
-        title="MG Road, Kasaragod — opposite the Head Post Office."
+        title="MG Road, Kasaragod — opposite the New Bustand."
         subtitle={`${contact.address.full}. Open ${contact.hours}.`}
         backgroundImage={images.pageHeroes.contact}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <ButtonLink
             to={createWhatsAppLink(defaultWhatsAppMessages.book)}
             external
@@ -58,6 +58,14 @@ export default function Contact() {
             trackName="contact_call"
           >
             CALL {contact.phoneDisplay}
+          </ButtonLink>
+          <ButtonLink
+            to={`tel:${contact.phoneTelSecondary}`}
+            external
+            variant="secondary"
+            trackName="contact_call_secondary"
+          >
+            CALL {contact.phoneDisplaySecondary}
           </ButtonLink>
         </div>
       </section>
@@ -109,6 +117,12 @@ export default function Contact() {
                   >
                     {contact.phoneDisplay}
                   </a>
+                  <a
+                    href={`tel:${contact.phoneTelSecondary}`}
+                    className="mt-1 block text-ink/80 hover:text-burgundy"
+                  >
+                    {contact.phoneDisplaySecondary}
+                  </a>
                 </div>
               </li>
               <li className="flex gap-4">
@@ -126,7 +140,7 @@ export default function Contact() {
                 </div>
               </li>
             </ul>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Button
                 onClick={() => openEnquiry()}
                 showArrow
@@ -192,7 +206,18 @@ export default function Contact() {
               </li>
               <li>
                 <a
+                  href={contact.links.googleWriteReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-serif text-2xl text-burgundy-deep hover:text-burgundy"
+                >
+                  Write a review →
+                </a>
+              </li>
+              <li>
+                <a
                   href={contact.links.brochure}
+                  download="ALARA-Brochure.pdf"
                   className="font-serif text-2xl text-burgundy-deep hover:text-burgundy"
                 >
                   Download brochure →
@@ -232,7 +257,7 @@ export default function Contact() {
                 Open Google Maps for walking and driving directions to ALARA
                 Beauty Parlour & Wellness Centre.
               </p>
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center">
                 <ButtonLink
                   to={contact.links.googleMaps}
                   external
@@ -258,7 +283,7 @@ export default function Contact() {
             Bridal, treatments and busy days are kinder with a booking. Chat with
             us to hold a time.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

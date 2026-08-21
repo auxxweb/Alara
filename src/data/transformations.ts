@@ -10,18 +10,15 @@ export type Transformation = {
   after: string
 }
 
-// TODO: Replace temporary before/after imagery with ALARA original transformation photos
 export const transformations: Transformation[] = [
   {
     id: 't1',
     category: 'hair',
-    title: 'Hair Transformation',
-    service: 'Professional Hair Treatment',
-    result: 'Smoother, more manageable hair with lasting shine.',
-    before:
-      'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=80',
-    after:
-      'https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=900&q=80',
+    title: 'Hair Smoothening',
+    service: 'Keratin / Smoothening Treatment',
+    result: 'From frizz to sleek, glossy length with a lasting salon finish.',
+    before: images.transformations.hairBefore,
+    after: images.transformations.hairAfter,
   },
   {
     id: 't2',

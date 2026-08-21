@@ -29,7 +29,7 @@ export default function NotFound() {
             home, browse services, or message ALARA — we will point you the
             right way.
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
             <ButtonLink to="/" variant="gold" showArrow>
               BACK TO HOME
             </ButtonLink>

@@ -36,7 +36,7 @@ export default function Team() {
         backgroundImage={images.pageHeroes.team}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK WITH THE TEAM
           </Button>
@@ -84,7 +84,7 @@ export default function Team() {
                   guest as much as the finish — we would like to hear from you.
                 </p>
               </div>
-              <div className="mt-8">
+              <div className="mt-8 flex justify-center">
                 <ButtonLink to="/careers" variant="secondary" showArrow>
                   VIEW CAREERS
                 </ButtonLink>
@@ -104,7 +104,7 @@ export default function Team() {
             The artists will take it from there. WhatsApp ALARA to reserve a
             chair.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

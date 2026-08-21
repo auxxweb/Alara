@@ -15,7 +15,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Project site: https://auxxweb.github.io/Alara/
+  # Custom domain: https://alarasalon.com / https://www.alarasalon.com
+  # (also served from project Pages once the domain is connected in repo Settings)
   deploy-project:
     runs-on: ubuntu-latest
     environment:
@@ -34,19 +35,24 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build for /Alara/
+      - name: Build for custom domain (base /)
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          VITE_BASE_PATH: /
+          VITE_SITE_URL: https://www.alarasalon.com
+          VITE_CUSTOM_DOMAIN: alarasalon.com
         run: |
-          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
+          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH SITE=$VITE_SITE_URL"
           npm run build
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/.nojekyll
-          grep -q "/${{ github.event.repository.name }}/assets/" dist/index.html
+          test -f dist/CNAME
+          grep -qx 'alarasalon.com' dist/CNAME
+          grep -q '/assets/' dist/index.html
+          ! grep -q '/Alara/assets/' dist/index.html
           test -d dist/images
-          echo "Project Pages build checks passed."
+          grep -q 'https://www.alarasalon.com/sitemap.xml' dist/robots.txt
+          echo "Custom-domain Pages build checks passed."
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -57,7 +63,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # User site root: https://auxxweb.github.io/  (and /about, /contact, … via 404.html)
+  # Mirror to user site root (same root-base build) for github.io fallback
   deploy-user-root:
     runs-on: ubuntu-latest
     steps:
@@ -73,20 +79,20 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build for user root /
+      - name: Build for root /
         env:
           VITE_BASE_PATH: /
-          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io
+          VITE_SITE_URL: https://www.alarasalon.com
+          VITE_CUSTOM_DOMAIN: alarasalon.com
         run: |
           echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
           npm run build
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/.nojekyll
+          test -f dist/CNAME
           grep -q '/assets/' dist/index.html
           ! grep -q '/Alara/assets/' dist/index.html
-          test -d dist/images
-          grep -q 'https://${{ github.repository_owner }}.github.io/sitemap.xml' dist/robots.txt
           echo "User root Pages build checks passed."
 
       - name: Publish to auxxweb.github.io
@@ -98,4 +104,5 @@ jobs:
           publish_branch: main
           force_orphan: true
           enable_jekyll: false
-          commit_message: 'Deploy ALARA site to user Pages root'
+          cname: alarasalon.com
+          commit_message: 'Deploy ALARA site (alarasalon.com)'

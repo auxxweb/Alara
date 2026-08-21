@@ -53,7 +53,7 @@ export default function Careers() {
         backgroundImage={images.pageHeroes.careers}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <ButtonLink
             to="/careers#apply"
             trackName="careers_apply_anchor"
@@ -134,7 +134,7 @@ export default function Careers() {
             If you know an artist who would flourish at ALARA, ask them to
             message us. We read every note.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to="/careers#apply"
               variant="gold"

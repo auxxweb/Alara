@@ -62,7 +62,7 @@ export default function ServiceDetail() {
         backgroundImage={service.image}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button
             showArrow
             onClick={() =>
@@ -85,7 +85,7 @@ export default function ServiceDetail() {
               title="Considered, personal, never rushed."
               subtitle={service.whoFor}
             />
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <Button
                 onClick={() =>
                   openEnquiry({
@@ -191,7 +191,7 @@ export default function ServiceDetail() {
             Message ALARA on WhatsApp. Tell us the date you have in mind — we
             will take it from there.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(service.whatsappMessage)}
               external

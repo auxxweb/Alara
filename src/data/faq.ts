@@ -67,7 +67,7 @@ export const faqs: FAQItem[] = [
     category: 'location',
     question: 'Where is ALARA located?',
     answer:
-      'Mariyam Trade Centre, 2nd Floor, Opposite Head Post Office, MG Road, Kasaragod, Kerala – 671121.',
+      'Mariyam Trade Centre, 2nd Floor, Opposite New Bustand, MG Road, Kasaragod, Kerala – 671121.',
   },
   {
     id: 'f10',

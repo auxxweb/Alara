@@ -1,4 +1,5 @@
 import { contact, SITE_URL } from '@/data/contact'
+import { googleReviews } from '@/data/testimonials'
 
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
@@ -11,16 +12,39 @@ export const localBusinessSchema = {
   ],
   logo: `${SITE_URL}/images/brand/alara-logo-mark.png`,
   url: SITE_URL,
-  telephone: contact.phoneTel,
+  telephone: [contact.phoneTel, contact.phoneTelSecondary],
   email: contact.email,
   foundingDate: String(contact.since),
   priceRange: '₹₹',
   description:
     'ALARA Beauty Parlour & Wellness Centre is a premium beauty salon on MG Road, Kasaragod — bridal makeup, hair treatments, facials, nails, waxing and wellness since 2017. Trusted for personal care and a calm, professional experience.',
   slogan: contact.tagline,
+  ...(googleReviews.rating != null
+    ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: googleReviews.rating,
+          reviewCount: googleReviews.userRatingCount ?? googleReviews.reviews.length,
+          bestRating: 5,
+          worstRating: 1,
+        },
+        review: googleReviews.reviews.slice(0, 5).map((r) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.authorName },
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: r.rating,
+            bestRating: 5,
+            worstRating: 1,
+          },
+          reviewBody: r.text,
+          datePublished: r.publishTime || undefined,
+        })),
+      }
+    : {}),
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Mariyam Trade Centre, 2nd Floor, Opposite Head Post Office, MG Road',
+    streetAddress: `${contact.address.line1}, ${contact.address.line2}, ${contact.address.line3}`,
     addressLocality: 'Kasaragod',
     addressRegion: 'Kerala',
     postalCode: '671121',
@@ -55,13 +79,22 @@ export const localBusinessSchema = {
     contact.links.facebook,
     contact.links.googleBusiness,
   ],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: contact.phoneTel,
-    contactType: 'customer service',
-    areaServed: 'IN',
-    availableLanguage: ['English', 'Malayalam'],
-  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: contact.phoneTel,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Malayalam'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: contact.phoneTelSecondary,
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Malayalam'],
+    },
+  ],
 }
 
 export function faqSchema(items: { question: string; answer: string }[]) {

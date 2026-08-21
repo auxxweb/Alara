@@ -1,0 +1,74 @@
+{
+  "placeId": "0x3ba48316d35abb21:0xbfe25a4571a076c9",
+  "placeName": "ALARA Beauty Parlour & Wellness Centre",
+  "rating": 4.8,
+  "userRatingCount": 5,
+  "mapsUrl": "https://www.google.com/maps/place/ALARA,+Maryam+Trade+Centre,+KMC+32%2F2350+D8,+MG+Rd,+opp.+Kasargod+Head+Post+Office,+Kasaragod,+Kerala+671121/data=!4m2!3m1!1s0x3ba48316d35abb21:0xbfe25a4571a076c9",
+  "reviewsUrl": "https://share.google/6iLpTKewdrxz0oFai",
+  "profileUrl": "https://share.google/MSZCqYWDIACsd7LqR",
+  "fetchedAt": "2026-08-21T22:10:00.000Z",
+  "source": "maps-scrape",
+  "reviews": [
+    {
+      "id": "google-0",
+      "authorName": "Fathima Shamna",
+      "authorUrl": "",
+      "profilePhotoUrl": "",
+      "rating": 4,
+      "text": "I visited Alara Beauty Parlor today and had a truly wonderful experience. The service was excellent, and I would especially like to appreciate Srishti for her outstanding care and professionalism. She attended to me patiently, explained everything clearly, and made sure I was comfortable throughout. I had visited this parlor earlier as well, but my previous experience\u2014particularly with eyebrow service\u2014was not very satisfying. However, today\u2019s experience completely changed my perspective. The quality of service has improved significantly. I am genuinely impressed and will definitely be visiting again. Thank you to the entire team, and a special thanks to Srishti for making my visit so pleasant.",
+      "relativeTime": "4 months ago",
+      "publishTime": "",
+      "source": "google",
+      "sortKey": 10368000000
+    },
+    {
+      "id": "google-1",
+      "authorName": "ayshath mahsooma",
+      "authorUrl": "",
+      "profilePhotoUrl": "",
+      "rating": 5,
+      "text": "Got my hair washed and cut at Alara, and it was a fantastic experience! The service was top- notch. The staffs listened to exactly what I wanted and delivered beyond expectations. The management is super supportive and ensures a great experience. Highly recommend! \ud83d\ude0a",
+      "relativeTime": "5 months ago",
+      "publishTime": "",
+      "source": "google",
+      "sortKey": 12960000000
+    },
+    {
+      "id": "google-2",
+      "authorName": "Fathima Shabeeba",
+      "authorUrl": "",
+      "profilePhotoUrl": "",
+      "rating": 5,
+      "text": "Had a great experience at this salon with the golden facial spa and hair spa. The service was really good and the staff were professional. Everything was well organized from booking to the service, so the whole visit felt very easy and relaxing.",
+      "relativeTime": "5 months ago",
+      "publishTime": "",
+      "source": "google",
+      "sortKey": 12960000000
+    },
+    {
+      "id": "google-3",
+      "authorName": "Dhanushya Suvarna",
+      "authorUrl": "",
+      "profilePhotoUrl": "",
+      "rating": 5,
+      "text": "I did a permanent spa and I\u2019m absolutely happy with the results. My hair feels smooth, healthy, and looks amazing. The staff are very friendly and the environment is so pleasant. Totally worth it\u2764\ufe0f",
+      "relativeTime": "6 months ago",
+      "publishTime": "",
+      "source": "google",
+      "sortKey": 15552000000
+    },
+    {
+      "id": "google-4",
+      "authorName": "Aysha Rafida",
+      "authorUrl": "",
+      "profilePhotoUrl": "",
+      "rating": 5,
+      "text": "I got my haircut and hair botox done by Naseema, and she was absolutely amazing! She is extremely friendly and made me feel comfortable from the very beginning. She explained everything clearly and patiently answered all my doubts. The results turned out so beautiful \u2014 my hair feels smooth, natural, and healthy. Thank you so much Naseema, for the wonderful service! and I\u2019m extremely happy with the result! Highly recommended \u2728\ud83e\udd0d",
+      "relativeTime": "9 months ago",
+      "publishTime": "",
+      "source": "google",
+      "sortKey": 23328000000
+    }
+  ],
+  "writeReviewUrl": "https://g.page/r/Ccl2oHFFWuK_EBM/review"
+}

@@ -30,7 +30,7 @@ const sections: Section[] = [
       'Please contact us as soon as your plans change so we can offer the slot to another guest.',
     ],
     bullets: [
-      `WhatsApp or call: ${contact.phoneDisplay}`,
+      `WhatsApp or call: ${contact.phonesDisplay}`,
       `Email: ${contact.email}`,
       'Or visit / message us via the Contact page on this website',
     ],
@@ -106,7 +106,7 @@ const sections: Section[] = [
   {
     title: '11. How to reach us quickly',
     paragraphs: [
-      `Fastest options: WhatsApp ${contact.phoneDisplay} or call the same number during salon hours (${contact.hoursShort}).`,
+      `Fastest options: WhatsApp ${contact.phoneDisplay} or call ${contact.phonesDisplay} during salon hours (${contact.hoursShort}).`,
       `Address: ${contact.address.full}.`,
     ],
   },
@@ -184,7 +184,7 @@ export default function CancellationPolicy() {
             </Link>
             .
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(
                 'Hi ALARA, I would like to cancel or reschedule an appointment.',

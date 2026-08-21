@@ -64,7 +64,7 @@ export default function BlogPost() {
         backgroundImage={post.image}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-3xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
           <ButtonLink
             to={createWhatsAppLink(defaultWhatsAppMessages.general)}
             external
@@ -163,7 +163,7 @@ export default function BlogPost() {
             WhatsApp ALARA with what you read — we will help you book the
             matching service.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

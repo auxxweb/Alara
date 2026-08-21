@@ -82,7 +82,7 @@ export const pageSeo = {
     path: '/testimonials',
     title: 'Client Reviews | Best Beauty Parlour in Kasaragod | ALARA',
     description:
-      'Guest experiences and reviews for ALARA Beauty Parlour & Wellness Centre — trusted salon care on MG Road, Kasaragod.',
+      'Guest Google reviews for ALARA Beauty Parlour & Wellness Centre — real ratings from MG Road, Kasaragod. Read synced reviews or leave yours after a visit.',
     keywords: `${salonKw}, ALARA reviews, salon reviews Kasaragod, Google reviews beauty parlour`,
     image: images.pageHeroes.testimonials,
   },
@@ -121,7 +121,7 @@ export const pageSeo = {
   contact: {
     path: '/contact',
     title: 'Contact ALARA | Beauty Parlour MG Road Kasaragod',
-    description: `Visit the best salon in Kasaragod at ${contact.address.full}. Call ${contact.phoneDisplay}. Open ${contact.hoursShort}.`,
+    description: `Visit the best salon in Kasaragod at ${contact.address.full}. Call ${contact.phonesDisplay}. Open ${contact.hoursShort}.`,
     keywords: `${salonKw}, ALARA contact, MG Road beauty parlour, Mariyam Trade Centre salon`,
     image: images.pageHeroes.contact,
   },

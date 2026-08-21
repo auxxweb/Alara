@@ -1,2 +1,2 @@
-# Place alara-brochure.pdf in this folder when ready.
-# The site links to /brochure/alara-brochure.pdf
+# ALARA brochure — served at /brochure/alara-brochure.pdf
+# (GitHub Pages: /Alara/brochure/alara-brochure.pdf)

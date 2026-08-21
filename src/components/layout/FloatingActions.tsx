@@ -99,6 +99,7 @@ export function FloatingActions() {
           href={contact.links.brochure}
           label="Brochure"
           eventName="floating_brochure"
+          download="ALARA-Brochure.pdf"
         >
           <FileText className="h-4 w-4" aria-hidden />
         </RailLink>
@@ -139,6 +140,7 @@ function RailLink({
   label,
   eventName,
   external,
+  download,
   children,
 }: {
   href?: string
@@ -146,6 +148,7 @@ function RailLink({
   label: string
   eventName: string
   external?: boolean
+  download?: string | boolean
   children: ReactNode
 }) {
   const className =
@@ -176,6 +179,9 @@ function RailLink({
       className={className}
       aria-label={label}
       onClick={onClick}
+      {...(download
+        ? { download: download === true ? undefined : download }
+        : {})}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {inner}

@@ -56,7 +56,7 @@ export default function Bridal() {
         backgroundImage={images.pageHeroes.bridal}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button
             showArrow
             onClick={() =>
@@ -146,9 +146,9 @@ export default function Bridal() {
       <section className="section-pad bg-ivory py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <img
-            src={images.salon.waiting}
-            alt="ALARA salon lounge"
-            className="aspect-[4/5] w-full rounded-lg object-cover"
+            src={bridal?.image ?? images.editorial.bridal}
+            alt="Bridal makeup at ALARA"
+            className="aspect-[4/5] w-full rounded-lg object-cover object-top"
           />
           <div>
             <SectionHeading
@@ -156,7 +156,7 @@ export default function Bridal() {
               title="Begin your bridal enquiry."
               subtitle="WhatsApp us with your wedding date. We will help you plan makeup — and, if you wish, skin and hair around it."
             />
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink
                 to={createWhatsAppLink(defaultWhatsAppMessages.bridal)}
                 external

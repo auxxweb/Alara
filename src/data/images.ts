@@ -24,6 +24,23 @@ export const images = {
   offers: {
     onam: local('/images/brand/offer-onam.png'),
     hair: local('/images/brand/offer-hair.png'),
+    smoothening: local('/images/offers/hair-smoothening.jpg'),
+    blowDry: local('/images/offers/permanent-blow-dry.jpg'),
+    keratin: local('/images/offers/keratin.jpg'),
+    botox: local('/images/offers/hair-botox.jpg'),
+    nanoplastia: local('/images/offers/nanoplastia.jpg'),
+    keratinFeatured: local('/images/offers/keratin-featured.jpg'),
+    spaCut: local('/images/offers/hair-spa-cut.jpg'),
+    haircut: local('/images/offers/haircut.jpg'),
+    cleanup: local('/images/offers/cleanup-dtan.jpg'),
+    facial: local('/images/offers/facial.jpg'),
+    maniPedi: local('/images/offers/mani-pedi.jpg'),
+    waxing: local('/images/offers/waxing.jpg'),
+  },
+  /** ALARA original before / after transformation photos */
+  transformations: {
+    hairBefore: local('/images/transformations/hair-before.png'),
+    hairAfter: local('/images/transformations/hair-after.png'),
   },
   salon: {
     productWall: local('/images/salon/salon-01.png'),
@@ -38,6 +55,13 @@ export const images = {
     hallway: local('/images/salon/salon-10.png'),
     brandedWall: local('/images/salon/salon-11.png'),
     storefront: local('/images/salon/storefront-hero.png'),
+    /** Featured entrance mural — The ALARA Experience section */
+    experience: local('/images/salon/alara-experience-entrance.png'),
+    /** Pair under “Step inside a calmer kind of beauty” */
+    experienceLounge: local('/images/salon/experience-lounge.png'),
+    experiencePedicure: local('/images/salon/experience-pedicure.png'),
+    /** Why Choose Us — waiting lounge */
+    whyChooseUs: local('/images/salon/why-choose-us.png'),
   },
   /** Home hero carousel — storefront first */
   heroCarousel: [
@@ -68,13 +92,12 @@ export const images = {
   ],
   /** Distinct heroes per page */
   pageHeroes: {
-    about: local('/images/salon/storefront-hero.png'),
+    about: local('/images/salon/alara-experience-entrance.png'),
     services: local('/images/salon/salon-01.png'),
     bridal:
       'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
-    offers:
-      'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80',
-    whyChooseUs: local('/images/salon/storefront-hero.png'),
+    offers: local('/images/offers/page-hero-offers.jpg'),
+    whyChooseUs: local('/images/salon/why-choose-us.png'),
     beforeAfter:
       'https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=1600&q=80',
     gallery: local('/images/salon/salon-05.png'),
@@ -88,32 +111,25 @@ export const images = {
     terms: local('/images/salon/salon-05.png'),
     cancellation: local('/images/salon/salon-07.png'),
   },
-  // TODO: Replace temporary editorial images with ALARA original photographs
+  // Service imagery for The Art of Beauty and service detail pages
   editorial: {
     hero: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=80',
-    bridal:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-    hair: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
-    hairColour:
-      'https://images.unsplash.com/photo-1522336284037-91f7da073525?auto=format&fit=crop&w=1200&q=80',
-    facial:
-      'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80',
+    bridal: local('/images/services/bridal-makeup.png'),
+    hair: local('/images/services/hair-treatments.png'),
+    hairColour: local('/images/services/hair-colour.png'),
+    facial: local('/images/services/facials.png'),
     nails:
       'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80',
-    waxing:
-      'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=80',
-    manicure:
-      'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1200&q=80',
-    skin: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=80',
-    microblading:
-      'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80',
-    makeup:
-      'https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=1200&q=80',
+    waxing: local('/images/services/waxing.png'),
+    manicure: local('/images/services/manicure-pedicure.png'),
+    skin: local('/images/services/skin-care.png'),
+    microblading: local('/images/services/microblading-piercing.png'),
+    makeup: local('/images/services/bridal-makeup.png'),
+    completeMakeover: local('/images/services/complete-makeover.png'),
     beautyClose:
       'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1200&q=80',
-    hairGloss:
-      'https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=1200&q=80',
-    spa: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
+    hairGloss: local('/images/services/hair-treatments.png'),
+    spa: local('/images/services/manicure-pedicure.png'),
   },
 } as const
 

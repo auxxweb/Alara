@@ -129,7 +129,7 @@ const sections: Section[] = [
       `${contact.businessName}`,
       contact.address.full,
       `Email: ${contact.email}`,
-      `Phone / WhatsApp: ${contact.phoneDisplay}`,
+      `Phone / WhatsApp: ${contact.phonesDisplay}`,
     ],
   },
 ]
@@ -196,7 +196,7 @@ export default function Terms() {
             </Link>
             .
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.general)}
               external

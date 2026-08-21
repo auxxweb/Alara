@@ -61,7 +61,7 @@ export default function Gallery() {
         backgroundImage={images.pageHeroes.gallery}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK A VISIT
           </Button>
@@ -127,7 +127,7 @@ export default function Gallery() {
             The photographs are an invitation. The appointment is the
             experience. WhatsApp ALARA to find a time.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

@@ -1,51 +1,71 @@
-/**
- * PLACEHOLDER — Replace with real Google / client reviews.
- * Do not treat these as verified customer quotes until replaced.
- */
-export type Testimonial = {
+import googleReviewsData from './googleReviews.json'
+
+export type GoogleReview = {
+  id: string
+  authorName: string
+  authorUrl?: string
+  profilePhotoUrl?: string
+  rating: number
+  text: string
+  relativeTime?: string
+  publishTime?: string
+  /** Lower = more recent (for sorting). */
+  sortKey?: number
+  source: 'google'
+}
+
+export type GoogleReviewsPayload = {
+  placeId: string
+  placeName: string
+  rating: number | null
+  userRatingCount: number | null
+  mapsUrl: string
+  reviewsUrl: string
+  profileUrl: string
+  fetchedAt: string
+  source: string
+  reviews: GoogleReview[]
+}
+
+/** Parse Google relative times into a sortable age (ms). Smaller = newer. */
+export function relativeTimeSortKey(relative?: string): number {
+  if (!relative) return Number.MAX_SAFE_INTEGER
+  const t = relative.toLowerCase().trim()
+  if (t.includes('just now') || t.includes('a moment')) return 0
+  const num = Number((t.match(/(\d+)/) || [])[1] || 1)
+  if (t.includes('second')) return num * 1000
+  if (t.includes('minute')) return num * 60_000
+  if (t.includes('hour')) return num * 3_600_000
+  if (t.includes('day')) return num * 86_400_000
+  if (t.includes('week')) return num * 7 * 86_400_000
+  if (t.includes('month')) return num * 30 * 86_400_000
+  if (t.includes('year')) return num * 365 * 86_400_000
+  return Number.MAX_SAFE_INTEGER
+}
+
+export const googleReviews = googleReviewsData as GoogleReviewsPayload
+
+/** Google reviews, newest first (max available from sync, capped in UI). */
+export const testimonials: Array<{
   id: string
   name: string
   rating: number
   review: string
-  service?: string
-  isPlaceholder: true
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    id: '1',
-    name: 'Client Review',
-    rating: 5,
-    review:
-      'A calm, premium experience from the moment you walk in. The team takes time to understand what you want.',
-    service: 'Hair Treatment',
-    isPlaceholder: true,
-  },
-  {
-    id: '2',
-    name: 'Client Review',
-    rating: 5,
-    review:
-      'Felt looked after throughout my bridal trial and final look. Soft, elegant makeup that lasted all day.',
-    service: 'Bridal Makeup',
-    isPlaceholder: true,
-  },
-  {
-    id: '3',
-    name: 'Client Review',
-    rating: 5,
-    review:
-      'Clean space, thoughtful service and beautiful results. ALARA has become my go-to in Kasaragod.',
-    service: 'Facial',
-    isPlaceholder: true,
-  },
-  {
-    id: '4',
-    name: 'Client Review',
-    rating: 5,
-    review:
-      'Professional hair colour and finish. They explained options clearly and delivered exactly what I hoped for.',
-    service: 'Hair Colour',
-    isPlaceholder: true,
-  },
-]
+  relativeTime?: string
+  isPlaceholder: boolean
+  source: 'google'
+}> = [...googleReviews.reviews]
+  .map((r) => ({
+    ...r,
+    sortKey: r.sortKey ?? relativeTimeSortKey(r.relativeTime),
+  }))
+  .sort((a, b) => (a.sortKey ?? 0) - (b.sortKey ?? 0))
+  .map((r) => ({
+    id: r.id,
+    name: r.authorName,
+    rating: r.rating,
+    review: r.text,
+    relativeTime: r.relativeTime,
+    isPlaceholder: false,
+    source: 'google' as const,
+  }))

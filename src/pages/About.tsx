@@ -63,7 +63,7 @@ export default function About() {
         backgroundImage={images.pageHeroes.about}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK AN APPOINTMENT
           </Button>
@@ -75,9 +75,9 @@ export default function About() {
           <div className="relative">
             <FloralCorner className="absolute -left-6 -top-6 w-40" tone="gold" />
             <img
-              src={images.salon.reception}
-              alt="ALARA reception on MG Road, Kasaragod"
-              className="relative aspect-[4/5] w-full rounded-lg object-cover"
+              src={images.salon.experience}
+              alt="ALARA Beauty Parlour entrance on MG Road, Kasaragod"
+              className="relative aspect-[4/5] w-full rounded-lg object-cover object-center"
             />
           </div>
           <div>
@@ -166,7 +166,7 @@ export default function About() {
             WhatsApp ALARA to book, or walk in when availability allows. We would
             rather know you for years than impress you once.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

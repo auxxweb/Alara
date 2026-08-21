@@ -37,7 +37,7 @@ export default function Services() {
         backgroundImage={images.pageHeroes.services}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK A SERVICE
           </Button>
@@ -101,7 +101,10 @@ export default function Services() {
                 <img
                   src={item.image}
                   alt=""
-                  className="aspect-[16/10] w-full object-cover md:aspect-[16/9]"
+                  className={[
+                    'aspect-[16/10] w-full object-cover md:aspect-[16/9]',
+                    item.imagePosition === 'top' ? 'object-top' : 'object-center',
+                  ].join(' ')}
                 />
                 <div className="absolute inset-0 bg-burgundy-deep/55" />
                 <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">
@@ -131,7 +134,7 @@ export default function Services() {
             Send a photo, a wish, or a date. ALARA will guide you to the right
             service — and confirm your appointment on WhatsApp.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

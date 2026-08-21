@@ -5,12 +5,15 @@ import { PageHero } from '@/components/hero/PageHero'
 import { SEO, StructuredData } from '@/components/seo/SEO'
 import { pageSeo } from '@/data/seo'
 import { breadcrumbSchema } from '@/components/seo/schema'
-import { Button, ButtonLink } from '@/components/ui/Button'
+import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { useEnquiry } from '@/context/EnquiryContext'
 import { images } from '@/data/images'
-import { offers, type Offer } from '@/data/offers'
-import { createWhatsAppLink, defaultWhatsAppMessages } from '@/utils/whatsapp'
+import { offers, offerCtaLabelForIndex } from '@/data/offers'
+import {
+  createWhatsAppLink,
+  defaultWhatsAppMessages,
+  offerWhatsAppLink,
+} from '@/utils/whatsapp'
 
 const filters = ['all', 'hair', 'skin', 'grooming', 'combo'] as const
 type Filter = (typeof filters)[number]
@@ -24,19 +27,10 @@ const filterLabels: Record<Filter, string> = {
 }
 
 export default function Offers() {
-  const { openEnquiry } = useEnquiry()
   const [filter, setFilter] = useState<Filter>('all')
   const featured = offers.filter((o) => o.featured)
   const list =
     filter === 'all' ? offers : offers.filter((o) => o.category === filter)
-
-  const enquire = (offer: Offer) => {
-    openEnquiry({
-      service: offer.title,
-      message: offer.whatsappMessage,
-      offerId: offer.id,
-    })
-  }
 
   return (
     <>
@@ -61,18 +55,16 @@ export default function Offers() {
         backgroundImage={images.pageHeroes.offers}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
-          <Button
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
+          <ButtonLink
+            to={createWhatsAppLink(defaultWhatsAppMessages.offers)}
+            external
             showArrow
-            onClick={() =>
-              openEnquiry({
-                service: 'Current Offer',
-                message: defaultWhatsAppMessages.offers,
-              })
-            }
+            trackName="offers_hero_whatsapp"
+            aria-label="WhatsApp ALARA about current offers"
           >
-            ENQUIRE NOW
-          </Button>
+            WHATSAPP US
+          </ButtonLink>
         </div>
       </section>
 
@@ -82,43 +74,38 @@ export default function Offers() {
             <p className="text-[11px] uppercase editorial-tracking text-champagne">
               Featured
             </p>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {featured.map((offer) => (
+            <div className="mt-8 grid auto-rows-fr gap-6 md:grid-cols-2">
+              {featured.map((offer, index) => (
                 <article
                   key={offer.id}
-                  className="overflow-hidden rounded-lg border border-champagne/40 bg-burgundy-deep"
+                  className="flex h-full flex-col overflow-hidden rounded-lg border border-champagne/40 bg-burgundy-deep"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
+                  <div className="aspect-[3/4] shrink-0 bg-burgundy/60 sm:aspect-[4/5]">
                     <img
                       src={offer.image}
                       alt={offer.imageAlt}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain object-center"
                       loading="lazy"
                     />
                   </div>
-                  <div className="p-8">
-                    {offer.priceNote ? (
-                      <p className="text-[11px] uppercase tracking-[0.16em] text-gold">
-                        {offer.priceNote}
-                      </p>
-                    ) : null}
-                    <h2 className="mt-2 font-serif text-4xl text-ivory">
+                  <div className="flex flex-1 flex-col p-8">
+                    <h2 className="font-serif text-4xl text-ivory">
                       {offer.title}
                     </h2>
                     {offer.subtitle ? (
                       <p className="mt-2 text-ivory/60">{offer.subtitle}</p>
                     ) : null}
-                    <p className="mt-6 font-serif text-5xl text-champagne">
-                      {offer.priceLabel}
-                    </p>
-                    <div className="mt-8 flex flex-wrap gap-3">
-                      <Button
+                    <div className="mt-auto flex flex-wrap justify-center gap-3 pt-8">
+                      <ButtonLink
+                        to={offerWhatsAppLink(offer.title)}
+                        external
                         variant="gold"
-                        onClick={() => enquire(offer)}
                         showArrow
+                        trackName="offer_click"
+                        aria-label={`WhatsApp ALARA about ${offer.title}`}
                       >
-                        ENQUIRE
-                      </Button>
+                        {offerCtaLabelForIndex(index)}
+                      </ButtonLink>
                     </div>
                   </div>
                 </article>
@@ -135,7 +122,7 @@ export default function Offers() {
             title="Hair, skin and grooming — priced for this season."
             subtitle="These are the published promotional labels. We do not list a full à-la-carte menu here — enquire for anything else."
           />
-          <div className="mt-10 flex flex-wrap gap-2">
+          <div className="mt-10 flex flex-wrap justify-center gap-2">
             {filters.map((key) => (
               <button
                 key={key}
@@ -152,27 +139,26 @@ export default function Offers() {
               </button>
             ))}
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {list.map((offer) => (
+          <div className="mt-12 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((offer, index) => (
               <article
                 key={offer.id}
                 className={[
-                  'flex flex-col overflow-hidden rounded-lg border bg-cream',
+                  'flex h-full flex-col overflow-hidden rounded-lg border bg-cream',
                   offer.featured ? 'border-champagne' : 'border-burgundy/10',
                 ].join(' ')}
               >
-                <div className="aspect-[4/3] overflow-hidden">
+                <div className="aspect-[3/4] shrink-0 bg-burgundy/[0.04]">
                   <img
                     src={offer.image}
                     alt={offer.imageAlt}
-                    className="h-full w-full object-cover transition duration-500 hover:scale-[1.03]"
+                    className="h-full w-full object-contain object-center transition duration-500 hover:scale-[1.02]"
                     loading="lazy"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-[11px] uppercase tracking-[0.16em] text-burgundy/50">
                     {filterLabels[offer.category]}
-                    {offer.priceNote ? ` · ${offer.priceNote}` : ''}
                   </p>
                   <h3 className="mt-3 font-serif text-2xl text-burgundy-deep">
                     {offer.title}
@@ -180,13 +166,16 @@ export default function Offers() {
                   {offer.subtitle ? (
                     <p className="mt-1 text-sm text-ink/55">{offer.subtitle}</p>
                   ) : null}
-                  <p className="mt-6 font-serif text-4xl text-burgundy">
-                    {offer.priceLabel}
-                  </p>
-                  <div className="mt-auto flex flex-wrap gap-2 pt-8">
-                    <Button size="sm" onClick={() => enquire(offer)}>
-                      ENQUIRE
-                    </Button>
+                  <div className="mt-auto flex flex-wrap justify-center gap-2 pt-8">
+                    <ButtonLink
+                      to={offerWhatsAppLink(offer.title)}
+                      external
+                      size="sm"
+                      trackName="offer_click"
+                      aria-label={`WhatsApp ALARA about ${offer.title}`}
+                    >
+                      {offerCtaLabelForIndex(index)}
+                    </ButtonLink>
                   </div>
                 </div>
               </article>
@@ -205,7 +194,7 @@ export default function Offers() {
             Message ALARA with the offer name. We will confirm whether it is
             still available for your preferred date.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.offers)}
               external

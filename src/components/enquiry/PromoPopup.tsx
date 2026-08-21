@@ -9,6 +9,8 @@ import { trackEvent } from '@/utils/analytics'
 import { useIsMobile } from '@/hooks/useMedia'
 
 const STORAGE_KEY = 'alara_promo_last_closed'
+/** Delay before showing (and re-showing) the promo popup */
+const PROMO_DELAY_MS = 90_000 // 1.5 minutes
 
 export function PromoPopup() {
   const { isPromoOpen, openPromo, closePromo, isOpen: enquiryOpen } =
@@ -26,7 +28,7 @@ export function PromoPopup() {
         }
         openPromo()
         trackEvent('promo_popup_shown')
-      }, 30000)
+      }, PROMO_DELAY_MS)
     }
     schedule()
     return () => {
@@ -41,7 +43,7 @@ export function PromoPopup() {
     if (timerRef.current) window.clearTimeout(timerRef.current)
     timerRef.current = window.setTimeout(() => {
       if (!enquiryOpen) openPromo()
-    }, 30000)
+    }, PROMO_DELAY_MS)
   }
 
   if (!isPromoOpen || enquiryOpen) return null

@@ -58,7 +58,7 @@ export default function FAQ() {
         backgroundImage={images.pageHeroes.faq}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-3xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK NOW
           </Button>
@@ -71,7 +71,7 @@ export default function FAQ() {
             eyebrow="Answers"
             title="Open a question. Close it when you are ready."
           />
-          <div className="mt-10 flex flex-wrap gap-2">
+          <div className="mt-10 flex flex-wrap justify-center gap-2">
             {filters.map((key) => (
               <button
                 key={key}
@@ -110,7 +110,7 @@ export default function FAQ() {
             Send the question as it is. We would rather answer than let you
             guess.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.general)}
               external

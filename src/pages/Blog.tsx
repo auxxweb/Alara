@@ -45,7 +45,7 @@ export default function Blog() {
         backgroundImage={images.pageHeroes.blog}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             ENQUIRE NOW
           </Button>
@@ -102,7 +102,7 @@ export default function Blog() {
             Send a photo on WhatsApp. We will point you to the right service —
             and the article, if it helps.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

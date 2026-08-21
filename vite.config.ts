@@ -8,8 +8,8 @@ import fs from 'node:fs'
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 /** Ensure GitHub Pages SPA routing + correct absolute URLs in public SEO files. */
-function githubPagesPlugin(siteUrl: string) {
-  const origin = siteUrl.replace(/\/$/, '') || 'https://auxxweb.github.io'
+function githubPagesPlugin(siteUrl: string, customDomain?: string) {
+  const origin = siteUrl.replace(/\/$/, '') || 'https://www.alarasalon.com'
 
   return {
     name: 'github-pages-spa',
@@ -18,6 +18,10 @@ function githubPagesPlugin(siteUrl: string) {
       if (!fs.existsSync(dist)) return
 
       fs.writeFileSync(path.join(dist, '.nojekyll'), '')
+
+      if (customDomain) {
+        fs.writeFileSync(path.join(dist, 'CNAME'), `${customDomain}\n`)
+      }
 
       const index = path.join(dist, 'index.html')
       if (fs.existsSync(index)) {
@@ -92,14 +96,27 @@ export default defineConfig(({ mode }) => {
   const siteUrl =
     process.env.VITE_SITE_URL ||
     fileEnv.VITE_SITE_URL ||
-    'https://auxxweb.github.io'
+    'https://www.alarasalon.com'
+  const customDomain =
+    process.env.VITE_CUSTOM_DOMAIN ||
+    fileEnv.VITE_CUSTOM_DOMAIN ||
+    'alarasalon.com'
 
   return {
     base,
-    plugins: [react(), tailwindcss(), githubPagesPlugin(siteUrl)],
+    plugins: [react(), tailwindcss(), githubPagesPlugin(siteUrl, customDomain)],
     resolve: {
       alias: {
         '@': path.resolve(rootDir, './src'),
+      },
+    },
+    build: {
+      // Fewer hashed async chunks — more reliable on static hosts / CDN caches
+      modulePreload: { polyfill: true },
+      rollupOptions: {
+        output: {
+          manualChunks: undefined,
+        },
       },
     },
   }

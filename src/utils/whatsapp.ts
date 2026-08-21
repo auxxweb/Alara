@@ -5,6 +5,15 @@ export function createWhatsAppLink(message: string): string {
   return `https://wa.me/${contact.whatsappNumber}?text=${encoded}`
 }
 
+/** Prefilled WhatsApp copy for an offer / service card. */
+export function offerWhatsAppMessage(serviceName: string): string {
+  return `I would like to know more about the offers for "${serviceName}".`
+}
+
+export function offerWhatsAppLink(serviceName: string): string {
+  return createWhatsAppLink(offerWhatsAppMessage(serviceName))
+}
+
 export const defaultWhatsAppMessages = {
   book: 'Hi ALARA, I would like to book an appointment.',
   general: 'Hi ALARA, I would like to know more about your services.',

@@ -28,7 +28,7 @@ const sections: Section[] = [
     title: '2. Who we are',
     paragraphs: [
       `${contact.businessName} is a beauty parlour and wellness centre located at ${contact.address.full}.`,
-      `For privacy-related questions, contact us at ${contact.email} or ${contact.phoneDisplay}.`,
+      `For privacy-related questions, contact us at ${contact.email} or ${contact.phonesDisplay}.`,
     ],
   },
   {
@@ -104,7 +104,7 @@ const sections: Section[] = [
     title: '11. Your rights and choices',
     paragraphs: [
       'Subject to applicable law, you may request access to the personal information we hold about you, ask us to correct inaccurate details, or request deletion where appropriate. You may also ask us to stop marketing messages if you previously opted in.',
-      `To make a request, email ${contact.email} or WhatsApp ${contact.phoneDisplay}. We may need to verify your identity before responding.`,
+      `To make a request, email ${contact.email} or WhatsApp ${contact.phoneDisplay} / call ${contact.phonesDisplay}. We may need to verify your identity before responding.`,
     ],
   },
   {
@@ -125,7 +125,7 @@ const sections: Section[] = [
       `${contact.businessName}`,
       contact.address.full,
       `Email: ${contact.email}`,
-      `Phone / WhatsApp: ${contact.phoneDisplay}`,
+      `Phone / WhatsApp: ${contact.phonesDisplay}`,
     ],
   },
 ]
@@ -196,7 +196,7 @@ export default function Privacy() {
             </Link>
             .
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex justify-center">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.general)}
               external

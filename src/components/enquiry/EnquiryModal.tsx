@@ -137,7 +137,17 @@ export function EnquiryModal() {
             external
           >
             <Phone className="h-4 w-4" />
-            CALL ALARA
+            {contact.phoneDisplay}
+          </ButtonLink>
+          <ButtonLink
+            to={`tel:${contact.phoneTelSecondary}`}
+            variant="secondary"
+            className="flex-1"
+            trackName="call_from_modal_secondary"
+            external
+          >
+            <Phone className="h-4 w-4" />
+            {contact.phoneDisplaySecondary}
           </ButtonLink>
         </div>
       </form>

@@ -297,6 +297,7 @@ export const signatureExperiences = [
     description:
       'Advanced smoothing, keratin and restorative rituals crafted for lasting softness and shine.',
     image: images.editorial.hairGloss,
+    imagePosition: 'center' as const,
     cta: 'BOOK HAIR TRANSFORMATION',
     whatsappMessage:
       'Hi ALARA, I would like to enquire about a Signature Hair Transformation.',
@@ -308,6 +309,7 @@ export const signatureExperiences = [
     description:
       'A composed bridal journey — consultation to final look — designed around your day.',
     image: images.editorial.bridal,
+    imagePosition: 'center' as const,
     cta: 'BOOK BRIDAL CONSULTATION',
     whatsappMessage: 'Hi ALARA, I would like to enquire about bridal makeup.',
     link: '/services/bridal-makeup',
@@ -318,6 +320,7 @@ export const signatureExperiences = [
     description:
       'Advanced facials that restore glow, calm the skin and leave you feeling renewed.',
     image: images.editorial.facial,
+    imagePosition: 'center' as const,
     cta: 'EXPLORE FACIALS',
     whatsappMessage: 'Hi ALARA, I would like to enquire about facial treatments.',
     link: '/services/facial-treatments',
@@ -328,6 +331,7 @@ export const signatureExperiences = [
     description:
       'Thoughtful colour work — highlights, global colour and customised finishes.',
     image: images.editorial.hairColour,
+    imagePosition: 'center' as const,
     cta: 'BOOK COLOUR SERVICE',
     whatsappMessage:
       'Hi ALARA, I would like to enquire about hair colour services.',
@@ -338,7 +342,9 @@ export const signatureExperiences = [
     title: 'Complete Makeover',
     description:
       'Hair, skin and makeup composed together for a full, confidence-led refresh.',
-    image: images.editorial.makeup,
+    image: images.editorial.completeMakeover,
+    /** Keep head / maang tikka in frame — photo is tight at the top */
+    imagePosition: 'top' as const,
     cta: 'START YOUR MAKEOVER',
     whatsappMessage: 'Hi ALARA, I would like to enquire about a complete makeover.',
     link: '/services',

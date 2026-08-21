@@ -37,7 +37,7 @@ export default function WhyChooseUs() {
         backgroundImage={images.pageHeroes.whyChooseUs}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK AN APPOINTMENT
           </Button>
@@ -73,9 +73,9 @@ export default function WhyChooseUs() {
       <section className="section-pad bg-cream py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <img
-            src={images.salon.pedicure}
-            alt="ALARA spa and pedicure station"
-            className="aspect-[4/5] w-full rounded-lg object-cover"
+            src={images.salon.whyChooseUs}
+            alt="ALARA waiting lounge with product wall and soft lighting"
+            className="aspect-[4/5] w-full rounded-lg object-cover object-center"
           />
           <div>
             <SectionHeading
@@ -83,7 +83,7 @@ export default function WhyChooseUs() {
               title="Premium is a feeling, not a claim."
               subtitle="A composed environment, considered products on the wall, and professionals who explain before they begin. That is the ALARA standard — since 2017, in Kasaragod."
             />
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink to="/gallery" variant="secondary">
                 SEE THE SALON
               </ButtonLink>
@@ -102,7 +102,7 @@ export default function WhyChooseUs() {
             Come once. Stay with Alara.
           </h2>
           <p className="mt-5 text-ivory/70">{contact.story}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external

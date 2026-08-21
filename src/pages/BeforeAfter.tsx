@@ -55,7 +55,7 @@ export default function BeforeAfter() {
         backgroundImage={images.pageHeroes.beforeAfter}
       />
       <section className="section-pad bg-ivory py-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-3">
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK A CONSULTATION
           </Button>
@@ -69,7 +69,7 @@ export default function BeforeAfter() {
             title="Drag the handle. See the shift."
             subtitle="Representative imagery while original ALARA transformation photographs are prepared. Your result will be personal to you."
           />
-          <div className="mt-10 flex flex-wrap gap-2">
+          <div className="mt-10 flex flex-wrap justify-center gap-2">
             {filters.map((key) => (
               <button
                 key={key}
@@ -118,7 +118,7 @@ export default function BeforeAfter() {
             WhatsApp ALARA with the finish you love. We will suggest the
             treatment — smoothing, colour, facial or makeup — that fits.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external
