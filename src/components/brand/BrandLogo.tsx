@@ -30,6 +30,8 @@ export function BrandLogo({
         }
         width={56}
         height={56}
+        decoding="async"
+        fetchPriority="high"
       />
       {/* Crop square wordmark padding; width scales by viewport without raising nav height */}
       <span
@@ -45,6 +47,8 @@ export function BrandLogo({
           className="h-[230%] w-auto max-w-none object-contain sm:h-[240%] md:h-[250%]"
           width={200}
           height={56}
+          decoding="async"
+          fetchPriority="high"
         />
       </span>
     </Link>

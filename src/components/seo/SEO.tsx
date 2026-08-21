@@ -15,12 +15,11 @@ type Props = {
 function absoluteUrl(pathOrUrl: string) {
   if (pathOrUrl.startsWith('http')) return pathOrUrl
   const site = SITE_URL.replace(/\/$/, '')
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '')
-  let path = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`
-  // Avoid doubling GitHub Pages base (/repo/repo/...)
-  if (base && path.startsWith(`${base}/`)) {
-    path = path.slice(base.length)
-  }
+  // Strip accidental relative / Alara prefixes so OG URLs stay absolute on the custom domain
+  let path = pathOrUrl
+    .replace(/^\.\//, '/')
+    .replace(/^\/Alara(?=\/)/, '')
+  if (!path.startsWith('/')) path = `/${path}`
   return `${site}${path}`
 }
 

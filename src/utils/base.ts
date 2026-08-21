@@ -1,8 +1,6 @@
 /**
- * Runtime + build base helpers.
- * Assets are built with relative base (`./`) so both work:
- * - https://auxxweb.github.io/Alara/
- * - https://alarasalon.com / https://www.alarasalon.com
+ * Path helpers for custom domain (alarasalon.com) and optional /Alara project Pages.
+ * Asset URLs are always root-absolute (`/images/...`) so nested routes never break logos.
  */
 const PROJECT_PAGES_PREFIX = '/Alara'
 
@@ -15,13 +13,12 @@ export function siteBase(): string {
     }
     return '/'
   }
-
   const env = import.meta.env.BASE_URL || '/'
-  if (env === './' || env === '') return '/'
+  if (env === './' || env === '' || env === '/') return '/'
   return env.endsWith('/') ? env : `${env}/`
 }
 
-/** Vite base path helper for public assets and local media. */
+/** Public asset path that always resolves from the site root. */
 export function withBase(path: string): string {
   if (!path) return path
   if (/^(https?:|data:|blob:|mailto:|tel:)/i.test(path)) return path

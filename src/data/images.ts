@@ -1,8 +1,6 @@
 /**
  * Central image registry.
- * Salon interiors & brand assets are ALARA originals.
- * Editorial service imagery marked TODO for replacement with ALARA photos.
- * Local paths use withBase() so GitHub Pages project URLs resolve correctly.
+ * Local paths use withBase() so project Pages (`/Alara/`) and custom domain both resolve.
  */
 import { withBase } from '@/utils/base'
 
@@ -19,8 +17,8 @@ export const images = {
   logo: local('/images/brand/alara-logo-mark.png'),
   /** Official WhatsApp icon + wordmark (white on transparent) */
   whatsapp: local('/images/brand/whatsapp-logo.png'),
-  /** Primary share / OG image — premium storefront */
-  og: local('/images/salon/storefront-hero.png'),
+  /** Social share / Open Graph thumbnail (1200×630) */
+  og: local('/images/brand/og-share.jpg'),
   offers: {
     onam: local('/images/brand/offer-onam.png'),
     hair: local('/images/brand/offer-hair.png'),
@@ -39,97 +37,81 @@ export const images = {
   },
   /** ALARA original before / after transformation photos */
   transformations: {
-    hairBefore: local('/images/transformations/hair-before.png'),
-    hairAfter: local('/images/transformations/hair-after.png'),
+    hairBefore: local('/images/transformations/hair-before.jpg'),
+    hairAfter: local('/images/transformations/hair-after.jpg'),
   },
   salon: {
-    productWall: local('/images/salon/salon-01.png'),
-    washStation: local('/images/salon/salon-02.png'),
-    reception: local('/images/salon/salon-03.png'),
-    waiting: local('/images/salon/salon-04.png'),
-    shelving: local('/images/salon/salon-05.png'),
-    pedicure: local('/images/salon/salon-06.png'),
-    waitingAlt: local('/images/salon/salon-07.png'),
-    entrance: local('/images/salon/salon-08.png'),
-    waitingCorner: local('/images/salon/salon-09.png'),
-    hallway: local('/images/salon/salon-10.png'),
-    brandedWall: local('/images/salon/salon-11.png'),
-    storefront: local('/images/salon/storefront-hero.png'),
-    /** Featured entrance mural — The ALARA Experience section */
-    experience: local('/images/salon/alara-experience-entrance.png'),
-    /** Pair under “Step inside a calmer kind of beauty” */
-    experienceLounge: local('/images/salon/experience-lounge.png'),
-    experiencePedicure: local('/images/salon/experience-pedicure.png'),
-    /** Why Choose Us — waiting lounge */
-    whyChooseUs: local('/images/salon/why-choose-us.png'),
+    productWall: local('/images/salon/salon-01.jpg'),
+    washStation: local('/images/salon/salon-02.jpg'),
+    reception: local('/images/salon/salon-03.jpg'),
+    waiting: local('/images/salon/salon-04.jpg'),
+    shelving: local('/images/salon/salon-05.jpg'),
+    pedicure: local('/images/salon/salon-06.jpg'),
+    waitingAlt: local('/images/salon/salon-07.jpg'),
+    entrance: local('/images/salon/salon-08.jpg'),
+    waitingCorner: local('/images/salon/salon-09.jpg'),
+    hallway: local('/images/salon/salon-10.jpg'),
+    brandedWall: local('/images/salon/salon-11.jpg'),
+    storefront: local('/images/salon/storefront-hero.jpg'),
+    experience: local('/images/salon/alara-experience-entrance.jpg'),
+    experienceLounge: local('/images/salon/experience-lounge.jpg'),
+    experiencePedicure: local('/images/salon/experience-pedicure.jpg'),
+    whyChooseUs: local('/images/salon/why-choose-us.jpg'),
   },
-  /** Home hero carousel — storefront first */
+  /** Home hero carousel — storefront first (kept short for speed) */
   heroCarousel: [
     {
-      src: local('/images/salon/storefront-hero.png'),
+      src: local('/images/salon/storefront-hero.jpg'),
       alt: 'ALARA Beauty Parlour & Wellness Centre storefront on MG Road, Kasaragod',
     },
     {
-      src: local('/images/salon/salon-11.png'),
+      src: local('/images/salon/salon-11.jpg'),
       alt: 'ALARA branded feature wall and styling area',
     },
     {
-      src: local('/images/salon/salon-03.png'),
+      src: local('/images/salon/salon-03.jpg'),
       alt: 'ALARA reception and waiting lounge',
-    },
-    {
-      src: local('/images/salon/salon-02.png'),
-      alt: 'ALARA hair washing station',
-    },
-    {
-      src: local('/images/salon/salon-06.png'),
-      alt: 'ALARA pedicure and spa station',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=80',
-      alt: 'Premium beauty styling inspiration',
     },
   ],
   /** Distinct heroes per page */
   pageHeroes: {
-    about: local('/images/salon/alara-experience-entrance.png'),
-    services: local('/images/salon/salon-01.png'),
+    about: local('/images/salon/alara-experience-entrance.jpg'),
+    services: local('/images/salon/salon-01.jpg'),
     bridal:
       'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
     offers: local('/images/offers/page-hero-offers.jpg'),
-    whyChooseUs: local('/images/salon/why-choose-us.png'),
+    whyChooseUs: local('/images/salon/why-choose-us.jpg'),
     beforeAfter:
       'https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=1600&q=80',
-    gallery: local('/images/salon/salon-05.png'),
-    testimonials: local('/images/salon/salon-07.png'),
-    team: local('/images/salon/salon-10.png'),
-    careers: local('/images/salon/salon-04.png'),
+    gallery: local('/images/salon/salon-05.jpg'),
+    testimonials: local('/images/salon/salon-07.jpg'),
+    team: local('/images/salon/salon-10.jpg'),
+    careers: local('/images/salon/salon-04.jpg'),
     blog: 'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1600&q=80',
-    faq: local('/images/salon/salon-09.png'),
-    contact: local('/images/salon/storefront-hero.png'),
-    privacy: local('/images/salon/salon-01.png'),
-    terms: local('/images/salon/salon-05.png'),
-    cancellation: local('/images/salon/salon-07.png'),
+    faq: local('/images/salon/salon-09.jpg'),
+    contact: local('/images/salon/storefront-hero.jpg'),
+    privacy: local('/images/salon/salon-01.jpg'),
+    terms: local('/images/salon/salon-05.jpg'),
+    cancellation: local('/images/salon/salon-07.jpg'),
   },
-  // Service imagery for The Art of Beauty and service detail pages
   editorial: {
     hero: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=80',
-    bridal: local('/images/services/bridal-makeup.png'),
-    hair: local('/images/services/hair-treatments.png'),
-    hairColour: local('/images/services/hair-colour.png'),
-    facial: local('/images/services/facials.png'),
+    bridal: local('/images/services/bridal-makeup.jpg'),
+    hair: local('/images/services/hair-treatments.jpg'),
+    hairColour: local('/images/services/hair-colour.jpg'),
+    facial: local('/images/services/facials.jpg'),
     nails:
       'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80',
-    waxing: local('/images/services/waxing.png'),
-    manicure: local('/images/services/manicure-pedicure.png'),
-    skin: local('/images/services/skin-care.png'),
-    microblading: local('/images/services/microblading-piercing.png'),
-    makeup: local('/images/services/bridal-makeup.png'),
-    completeMakeover: local('/images/services/complete-makeover.png'),
+    waxing: local('/images/services/waxing.jpg'),
+    manicure: local('/images/services/manicure-pedicure.jpg'),
+    skin: local('/images/services/skin-care.jpg'),
+    microblading: local('/images/services/microblading-piercing.jpg'),
+    makeup: local('/images/services/bridal-makeup.jpg'),
+    completeMakeover: local('/images/services/complete-makeover.jpg'),
     beautyClose:
       'https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1200&q=80',
-    hairGloss: local('/images/services/hair-treatments.png'),
-    spa: local('/images/services/manicure-pedicure.png'),
+    hairGloss: local('/images/services/hair-treatments.jpg'),
+    spa: local('/images/services/manicure-pedicure.jpg'),
   },
 } as const
 

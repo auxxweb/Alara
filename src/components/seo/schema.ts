@@ -7,8 +7,9 @@ export const localBusinessSchema = {
   name: contact.businessName,
   alternateName: 'ALARA',
   image: [
-    `${SITE_URL}/images/salon/storefront-hero.png`,
+    `${SITE_URL}/images/salon/storefront-hero.jpg`,
     `${SITE_URL}/images/brand/alara-logo-full.png`,
+    `${SITE_URL}/images/brand/og-share.jpg`,
   ],
   logo: `${SITE_URL}/images/brand/alara-logo-mark.png`,
   url: SITE_URL,

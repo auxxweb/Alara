@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
@@ -7,8 +7,18 @@ import fs from 'node:fs'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
+function siteOriginPlugin(siteUrl: string): Plugin {
+  const origin = siteUrl.replace(/\/$/, '') || 'https://www.alarasalon.com'
+  return {
+    name: 'alara-site-origin',
+    transformIndexHtml(html) {
+      return html.replaceAll('%SITE_ORIGIN%', origin)
+    },
+  }
+}
+
 /** Ensure GitHub Pages SPA routing + correct absolute URLs in public SEO files. */
-function githubPagesPlugin(siteUrl: string, customDomain?: string) {
+function githubPagesPlugin(siteUrl: string, customDomain?: string): Plugin {
   const origin = siteUrl.replace(/\/$/, '') || 'https://www.alarasalon.com'
 
   return {
@@ -25,7 +35,6 @@ function githubPagesPlugin(siteUrl: string, customDomain?: string) {
 
       const index = path.join(dist, 'index.html')
       if (fs.existsSync(index)) {
-        // Custom 404 serves the SPA so /about, /contact, etc. work on GitHub Pages
         fs.copyFileSync(index, path.join(dist, '404.html'))
       }
 
@@ -91,9 +100,8 @@ function githubPagesPlugin(siteUrl: string, customDomain?: string) {
 
 export default defineConfig(({ mode }) => {
   const fileEnv = loadEnv(mode, rootDir, '')
-  // Relative `./` works on both /Alara/ project Pages and custom-domain root.
-  // Override with VITE_BASE_PATH=/ for pure apex hosting if preferred.
-  const base = process.env.VITE_BASE_PATH || fileEnv.VITE_BASE_PATH || './'
+  // Custom domain (alarasalon.com) requires absolute root base
+  const base = process.env.VITE_BASE_PATH || fileEnv.VITE_BASE_PATH || '/'
   const siteUrl =
     process.env.VITE_SITE_URL ||
     fileEnv.VITE_SITE_URL ||
@@ -107,17 +115,29 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    plugins: [react(), tailwindcss(), githubPagesPlugin(siteUrl, customDomain)],
+    plugins: [
+      react(),
+      tailwindcss(),
+      siteOriginPlugin(siteUrl),
+      githubPagesPlugin(siteUrl, customDomain),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(rootDir, './src'),
       },
     },
     build: {
+      cssCodeSplit: true,
       modulePreload: { polyfill: true },
+      chunkSizeWarningLimit: 900,
       rollupOptions: {
         output: {
-          manualChunks: undefined,
+          manualChunks(id) {
+            if (id.includes('node_modules/gsap')) return 'gsap'
+            if (id.includes('node_modules/framer-motion')) return 'motion'
+            if (id.includes('node_modules/lenis')) return 'lenis'
+            return undefined
+          },
         },
       },
     },
