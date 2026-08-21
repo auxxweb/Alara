@@ -9,7 +9,7 @@ export const localBusinessSchema = {
   image: [
     `${SITE_URL}/images/salon/storefront-hero.jpg`,
     `${SITE_URL}/images/brand/alara-logo-full.png`,
-    `${SITE_URL}/images/brand/og-share.jpg`,
+    `${SITE_URL}/images/brand/og-thumbnail.jpg`,
   ],
   logo: `${SITE_URL}/images/brand/alara-logo-mark.png`,
   url: SITE_URL,

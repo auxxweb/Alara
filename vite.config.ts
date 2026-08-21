@@ -8,7 +8,7 @@ import fs from 'node:fs'
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
 function siteOriginPlugin(siteUrl: string): Plugin {
-  const origin = siteUrl.replace(/\/$/, '') || 'https://www.alarasalon.com'
+  const origin = siteUrl.replace(/\/$/, '') || 'https://alarasalon.com'
   return {
     name: 'alara-site-origin',
     transformIndexHtml(html) {
@@ -19,7 +19,7 @@ function siteOriginPlugin(siteUrl: string): Plugin {
 
 /** Ensure GitHub Pages SPA routing + correct absolute URLs in public SEO files. */
 function githubPagesPlugin(siteUrl: string, customDomain?: string): Plugin {
-  const origin = siteUrl.replace(/\/$/, '') || 'https://www.alarasalon.com'
+  const origin = siteUrl.replace(/\/$/, '') || 'https://alarasalon.com'
 
   return {
     name: 'github-pages-spa',
@@ -105,7 +105,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl =
     process.env.VITE_SITE_URL ||
     fileEnv.VITE_SITE_URL ||
-    'https://www.alarasalon.com'
+    'https://alarasalon.com'
   const customDomainRaw =
     process.env.VITE_CUSTOM_DOMAIN ?? fileEnv.VITE_CUSTOM_DOMAIN
   const customDomain =

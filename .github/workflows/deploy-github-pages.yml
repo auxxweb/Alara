@@ -36,7 +36,7 @@ jobs:
       - name: Build for alarasalon.com
         env:
           VITE_BASE_PATH: /
-          VITE_SITE_URL: https://www.alarasalon.com
+          VITE_SITE_URL: https://alarasalon.com
           VITE_CUSTOM_DOMAIN: alarasalon.com
         run: |
           echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH SITE=$VITE_SITE_URL"
@@ -47,9 +47,9 @@ jobs:
           test -f dist/CNAME
           grep -qx 'alarasalon.com' dist/CNAME
           grep -q 'src="/assets/' dist/index.html
-          grep -q 'https://www.alarasalon.com/images/brand/og-share.jpg' dist/index.html
-          grep -q 'https://www.alarasalon.com/images/brand/alara-logo-mark.png' dist/index.html
-          test -f dist/images/brand/og-share.jpg
+          grep -q 'https://alarasalon.com/images/brand/og-thumbnail.jpg' dist/index.html
+          grep -q 'https://alarasalon.com/images/brand/alara-logo-full.png' dist/index.html
+          test -f dist/images/brand/og-thumbnail.jpg
           test -d dist/images
           echo "Pages build checks passed."
 

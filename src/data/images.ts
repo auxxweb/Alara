@@ -17,8 +17,8 @@ export const images = {
   logo: local('/images/brand/alara-logo-mark.png'),
   /** Official WhatsApp icon + wordmark (white on transparent) */
   whatsapp: local('/images/brand/whatsapp-logo.png'),
-  /** Social share / Open Graph thumbnail (1200×630) */
-  og: local('/images/brand/og-share.jpg'),
+  /** Social share / Open Graph thumbnail (1200×630) — footer-style cream + full logo */
+  og: local('/images/brand/og-thumbnail.jpg'),
   offers: {
     onam: local('/images/brand/offer-onam.png'),
     hair: local('/images/brand/offer-hair.png'),

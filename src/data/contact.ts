@@ -1,7 +1,7 @@
 import { withBase } from '@/utils/base'
 
 export const SITE_URL =
-  import.meta.env.VITE_SITE_URL || 'https://www.alarasalon.com'
+  import.meta.env.VITE_SITE_URL || 'https://alarasalon.com'
 
 export const contact = {
   businessName: 'ALARA Beauty Parlour & Wellness Centre',

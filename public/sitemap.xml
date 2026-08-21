@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.alarasalon.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.alarasalon.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.alarasalon.com/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.alarasalon.com/bridal</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.alarasalon.com/offers</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.alarasalon.com/why-choose-us</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.alarasalon.com/before-after</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.alarasalon.com/gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.alarasalon.com/testimonials</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.alarasalon.com/team</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.alarasalon.com/careers</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.alarasalon.com/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.alarasalon.com/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.alarasalon.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.alarasalon.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.alarasalon.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.alarasalon.com/cancellation-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://alarasalon.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://alarasalon.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alarasalon.com/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/bridal</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/offers</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/why-choose-us</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/before-after</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/gallery</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/testimonials</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/team</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alarasalon.com/careers</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://alarasalon.com/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alarasalon.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://alarasalon.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://alarasalon.com/cancellation-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

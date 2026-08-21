@@ -102,8 +102,8 @@ export function SEO({
     setMeta('name', 'twitter:image:alt', `${contact.shortName} salon Kasaragod`)
 
     setLink('canonical', url)
-    setLink('icon', absoluteUrl(images.logoMark), { type: 'image/png' })
-    setLink('apple-touch-icon', absoluteUrl(images.logoMark))
+    setLink('icon', absoluteUrl(images.logoFull), { type: 'image/png' })
+    setLink('apple-touch-icon', absoluteUrl(images.logoFull))
   }, [fullTitle, description, url, imageUrl, keywords, type, noindex])
 
   return null
