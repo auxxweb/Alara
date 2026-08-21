@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # https://alarasalon.com / https://www.alarasalon.com (custom domain on this repo)
+  # Serves https://auxxweb.github.io/Alara/ and custom domain (alarasalon.com)
   deploy:
     runs-on: ubuntu-latest
     environment:
@@ -34,9 +34,9 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build for custom domain (base /)
+      - name: Build (relative base for /Alara/ + custom domain)
         env:
-          VITE_BASE_PATH: /
+          VITE_BASE_PATH: ./
           VITE_SITE_URL: https://www.alarasalon.com
           VITE_CUSTOM_DOMAIN: alarasalon.com
         run: |
@@ -47,11 +47,13 @@ jobs:
           test -f dist/.nojekyll
           test -f dist/CNAME
           grep -qx 'alarasalon.com' dist/CNAME
-          grep -q '/assets/' dist/index.html
-          ! grep -q '/Alara/assets/' dist/index.html
+          # Relative asset URLs (not absolute /assets or /Alara/assets)
+          grep -E 'src="(\./)?assets/' dist/index.html
+          ! grep -q 'src="/Alara/assets/' dist/index.html
+          ! grep -q 'src="/assets/' dist/index.html
           test -d dist/images
           grep -q 'https://www.alarasalon.com/sitemap.xml' dist/robots.txt
-          echo "Custom-domain Pages build checks passed."
+          echo "Pages build checks passed."
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

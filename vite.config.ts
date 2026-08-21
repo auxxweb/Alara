@@ -91,8 +91,9 @@ function githubPagesPlugin(siteUrl: string, customDomain?: string) {
 
 export default defineConfig(({ mode }) => {
   const fileEnv = loadEnv(mode, rootDir, '')
-  // GH Actions injects VITE_* into process.env — must read that, not only .env files
-  const base = process.env.VITE_BASE_PATH || fileEnv.VITE_BASE_PATH || '/'
+  // Relative `./` works on both /Alara/ project Pages and custom-domain root.
+  // Override with VITE_BASE_PATH=/ for pure apex hosting if preferred.
+  const base = process.env.VITE_BASE_PATH || fileEnv.VITE_BASE_PATH || './'
   const siteUrl =
     process.env.VITE_SITE_URL ||
     fileEnv.VITE_SITE_URL ||
@@ -113,7 +114,6 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
-      // Fewer hashed async chunks — more reliable on static hosts / CDN caches
       modulePreload: { polyfill: true },
       rollupOptions: {
         output: {

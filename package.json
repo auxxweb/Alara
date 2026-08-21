@@ -6,10 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:site": "VITE_BASE_PATH=/ VITE_SITE_URL=https://www.alarasalon.com VITE_CUSTOM_DOMAIN=alarasalon.com tsc -b && VITE_BASE_PATH=/ VITE_SITE_URL=https://www.alarasalon.com VITE_CUSTOM_DOMAIN=alarasalon.com vite build",
+    "build:site": "VITE_BASE_PATH=./ VITE_SITE_URL=https://www.alarasalon.com VITE_CUSTOM_DOMAIN=alarasalon.com tsc -b && VITE_BASE_PATH=./ VITE_SITE_URL=https://www.alarasalon.com VITE_CUSTOM_DOMAIN=alarasalon.com vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "preview:site": "npm run build:site && vite preview --base /",
+    "preview:site": "npm run build:site && vite preview --base ./",
     "sync:reviews": "node scripts/sync-google-reviews.mjs"
   },
   "dependencies": {
