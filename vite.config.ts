@@ -97,10 +97,12 @@ export default defineConfig(({ mode }) => {
     process.env.VITE_SITE_URL ||
     fileEnv.VITE_SITE_URL ||
     'https://www.alarasalon.com'
+  const customDomainRaw =
+    process.env.VITE_CUSTOM_DOMAIN ?? fileEnv.VITE_CUSTOM_DOMAIN
   const customDomain =
-    process.env.VITE_CUSTOM_DOMAIN ||
-    fileEnv.VITE_CUSTOM_DOMAIN ||
-    'alarasalon.com'
+    customDomainRaw === undefined
+      ? 'alarasalon.com'
+      : customDomainRaw.trim() || undefined
 
   return {
     base,
