@@ -83,14 +83,14 @@ jobs:
         env:
           VITE_BASE_PATH: /
           VITE_SITE_URL: https://www.alarasalon.com
-          VITE_CUSTOM_DOMAIN: alarasalon.com
+          VITE_CUSTOM_DOMAIN: ''
         run: |
-          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
+          echo "Building mirror with VITE_BASE_PATH=$VITE_BASE_PATH"
           npm run build
+          rm -f dist/CNAME
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/.nojekyll
-          test -f dist/CNAME
           grep -q '/assets/' dist/index.html
           ! grep -q '/Alara/assets/' dist/index.html
           echo "User root Pages build checks passed."
@@ -104,5 +104,4 @@ jobs:
           publish_branch: main
           force_orphan: true
           enable_jekyll: false
-          cname: alarasalon.com
-          commit_message: 'Deploy ALARA site (alarasalon.com)'
+          commit_message: 'Deploy ALARA site mirror (no CNAME)'
