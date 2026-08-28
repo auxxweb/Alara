@@ -15,7 +15,7 @@ export const contact = {
   /** Both numbers for legal copy and SEO */
   phonesDisplay: '6364 401260 / 98468 70088',
   whatsappNumber: '916364401260',
-  email: 'alarabeautyworld@gmail.com',
+  email: 'info@alarasalon.com',
   hours: '7 Days a Week · 10:00 AM – 6:30 PM',
   hoursShort: 'Mon–Sun · 10:00 AM – 6:30 PM',
   since: 2017,
