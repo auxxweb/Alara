@@ -22,6 +22,7 @@ import {
   signatureExperiences,
   discoveryOptions,
 } from '@/data/services'
+import { commercialLandings, pathForServiceSlug } from '@/data/commercialLandings'
 import { offers, offerCtaLabelForIndex } from '@/data/offers'
 import { whyAlara } from '@/data/whyAlara'
 import { GoogleReviewsGrid } from '@/components/reviews/GoogleReviewsGrid'
@@ -337,10 +338,21 @@ function ServicePanels() {
     <section className="bg-burgundy-deep py-24 md:py-32 section-pad">
       <SectionHeading
         light
-        eyebrow="Services"
-        title="The Art of Beauty"
-        subtitle="Eight refined pathways — from bridal artistry to hair, skin and grooming."
+        eyebrow="Beauty salon in Kasaragod"
+        title="Services guests enquire about most"
+        subtitle="Bridal makeup, hair treatments, nanoplastia, cut & colour, facials and more — under one roof on MG Road."
       />
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        {commercialLandings.map((l) => (
+          <Link
+            key={l.id}
+            to={l.path}
+            className="rounded-md border border-ivory/25 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-champagne hover:border-champagne hover:text-gold"
+          >
+            {l.h1.replace(' in Kasaragod', '').replace(' & Skincare', '')}
+          </Link>
+        ))}
+      </div>
       <div className="mt-14 space-y-4">
         {services.slice(0, 8).map((s) => (
           <article
@@ -348,10 +360,10 @@ function ServicePanels() {
             className="group grid grid-cols-1 items-start gap-4 border-t border-ivory/15 py-8 transition sm:gap-6 lg:grid-cols-[80px_minmax(0,1fr)_minmax(0,1.2fr)_auto] lg:items-center lg:gap-10"
           >
             <span className="font-serif text-2xl text-champagne">{s.number}</span>
-            <Link to={`/services/${s.slug}`} className="overflow-hidden">
+            <Link to={pathForServiceSlug(s.slug)} className="overflow-hidden">
               <img
                 src={s.image}
-                alt={s.name}
+                alt={`${s.name} at ALARA Salon, Kasaragod`}
                 className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-105 lg:aspect-[4/3] lg:max-w-xs"
                 loading="lazy"
               />
@@ -359,7 +371,7 @@ function ServicePanels() {
             <div>
               <h3 className="font-serif text-3xl text-ivory md:text-4xl">
                 <Link
-                  to={`/services/${s.slug}`}
+                  to={pathForServiceSlug(s.slug)}
                   className="hover:text-champagne transition"
                 >
                   {s.name}
@@ -379,11 +391,10 @@ function ServicePanels() {
               </a>
             </div>
             <Link
-              to={`/services/${s.slug}`}
-              className="hidden text-ivory/40 transition hover:text-champagne lg:block"
-              aria-label={`Explore ${s.name}`}
+              to={pathForServiceSlug(s.slug)}
+              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ivory/70 transition group-hover:text-champagne"
             >
-              <ArrowUpRight className="h-6 w-6" />
+              Explore <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </article>
         ))}

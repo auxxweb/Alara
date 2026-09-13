@@ -9,6 +9,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { useEnquiry } from '@/context/EnquiryContext'
 import { images } from '@/data/images'
 import { services, signatureExperiences } from '@/data/services'
+import { pathForServiceSlug } from '@/data/commercialLandings'
 import { createWhatsAppLink, defaultWhatsAppMessages } from '@/utils/whatsapp'
 
 export default function Services() {
@@ -55,7 +56,7 @@ export default function Services() {
             {services.map((service) => (
               <Link
                 key={service.id}
-                to={`/services/${service.slug}`}
+                to={pathForServiceSlug(service.slug)}
                 className="group relative flex flex-col overflow-hidden rounded-lg bg-cream"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">

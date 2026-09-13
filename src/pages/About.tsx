@@ -58,7 +58,7 @@ export default function About() {
 
       <PageHero
         eyebrow="Our story"
-        title="A salon built on care, not just visits."
+        title="ALARA Salon in Kasaragod — care since 2017"
         subtitle={contact.story}
         backgroundImage={images.pageHeroes.about}
       />

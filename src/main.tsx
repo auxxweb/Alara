@@ -10,7 +10,7 @@ import Home from '@/pages/Home'
 import About from '@/pages/About'
 import Services from '@/pages/Services'
 import ServiceDetail from '@/pages/ServiceDetail'
-import Bridal from '@/pages/Bridal'
+import CommercialLandingPage from '@/pages/CommercialLanding'
 import Offers from '@/pages/Offers'
 import WhyChooseUs from '@/pages/WhyChooseUs'
 import BeforeAfter from '@/pages/BeforeAfter'
@@ -35,13 +35,37 @@ createRoot(document.getElementById('root')!).render(
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
-          <Route path="services/bridal-makeup" element={<Bridal />} />
-          <Route path="services/:slug" element={<ServiceDetail />} />
-          {/* Legacy path — canonical is /services/bridal-makeup */}
+          {/* Month 1 commercial SEO landings */}
+          <Route
+            path="bridal-makeup-kasaragod"
+            element={<CommercialLandingPage landingId="bridal" />}
+          />
+          <Route
+            path="nanoplastia-kasaragod"
+            element={<CommercialLandingPage landingId="nanoplastia" />}
+          />
+          <Route
+            path="hair-treatments-kasaragod"
+            element={<CommercialLandingPage landingId="hair-treatments" />}
+          />
+          <Route
+            path="hair-salon-kasaragod"
+            element={<CommercialLandingPage landingId="hair-salon" />}
+          />
+          <Route
+            path="facial-skincare-kasaragod"
+            element={<CommercialLandingPage landingId="facial-skincare" />}
+          />
+          {/* Legacy bridal paths → primary SEO URL */}
+          <Route
+            path="services/bridal-makeup"
+            element={<Navigate to="/bridal-makeup-kasaragod" replace />}
+          />
           <Route
             path="bridal"
-            element={<Navigate to="/services/bridal-makeup" replace />}
+            element={<Navigate to="/bridal-makeup-kasaragod" replace />}
           />
+          <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="offers" element={<Offers />} />
           <Route path="why-choose-us" element={<WhyChooseUs />} />
           <Route path="before-after" element={<BeforeAfter />} />

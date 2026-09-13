@@ -36,9 +36,9 @@ export default function Contact() {
       />
 
       <PageHero
-        eyebrow="Visit"
-        title="MG Road, Kasaragod — opposite the New Bustand."
-        subtitle={`${contact.address.full}. Open ${contact.hours}.`}
+        eyebrow="ALARA Salon Kasaragod"
+        title="Contact ALARA Salon in Kasaragod"
+        subtitle={`${contact.address.full}. Open ${contact.hours}. Call, WhatsApp or visit — we confirm appointments personally.`}
         backgroundImage={images.pageHeroes.contact}
       />
       <section className="section-pad bg-ivory py-8">

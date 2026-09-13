@@ -11,27 +11,30 @@ export const mainNav: NavItem[] = [
     label: 'Services',
     href: '/services',
     children: [
-      { label: 'Bridal Makeup', href: '/services/bridal-makeup' },
-      { label: 'Hair Treatments', href: '/services/hair-treatments' },
-      { label: 'Haircut & Colour', href: '/services/haircut-hair-colour' },
-      { label: 'Facial Treatments', href: '/services/facial-treatments' },
+      { label: 'Bridal Makeup', href: '/bridal-makeup-kasaragod' },
+      { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+      { label: 'Hair Treatments', href: '/hair-treatments-kasaragod' },
+      { label: 'Hair Salon', href: '/hair-salon-kasaragod' },
+      { label: 'Facial & Skincare', href: '/facial-skincare-kasaragod' },
       { label: 'Nails', href: '/services/nails' },
       { label: 'Waxing', href: '/services/waxing' },
       { label: 'Manicure & Pedicure', href: '/services/manicure-pedicure' },
-      { label: 'Skin Treatments', href: '/services/skin-treatments' },
-      { label: 'Microblading & Piercing', href: '/services/microblading-piercing' },
+      { label: 'All services', href: '/services' },
     ],
   },
+  { label: 'Bridal', href: '/bridal-makeup-kasaragod' },
   { label: 'Offers', href: '/offers' },
-  { label: 'Transformations', href: '/before-after' },
   { label: 'Gallery', href: '/gallery' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 export const moreNav: NavItem[] = [
+  { label: 'Hair Treatments', href: '/hair-treatments-kasaragod' },
+  { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+  { label: 'Transformations', href: '/before-after' },
   { label: 'Why Choose Us', href: '/why-choose-us' },
   { label: 'Our Artists', href: '/team' },
   { label: 'Testimonials', href: '/testimonials' },
-  { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
@@ -46,12 +49,12 @@ export const footerExplore = [
 ]
 
 export const footerServices = [
-  { label: 'Bridal Makeup', href: '/services/bridal-makeup' },
-  { label: 'Hair', href: '/services/hair-treatments' },
-  { label: 'Skin', href: '/services/facial-treatments' },
-  { label: 'Nails', href: '/services/nails' },
-  { label: 'Waxing', href: '/services/waxing' },
-  { label: 'Grooming', href: '/services/manicure-pedicure' },
+  { label: 'Bridal Makeup', href: '/bridal-makeup-kasaragod' },
+  { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+  { label: 'Hair Treatments', href: '/hair-treatments-kasaragod' },
+  { label: 'Hair Salon', href: '/hair-salon-kasaragod' },
+  { label: 'Facial & Skincare', href: '/facial-skincare-kasaragod' },
+  { label: 'All services', href: '/services' },
 ]
 
 export const footerDiscover = [

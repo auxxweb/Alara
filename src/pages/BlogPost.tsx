@@ -8,6 +8,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { blogPosts, getPostBySlug } from '@/data/blog'
 import { getServiceBySlug } from '@/data/services'
+import { contact } from '@/data/contact'
 import { createWhatsAppLink, defaultWhatsAppMessages } from '@/utils/whatsapp'
 import NotFound from '@/pages/NotFound'
 
@@ -28,6 +29,12 @@ export default function BlogPost() {
   const related = post.relatedServiceSlugs
     .map((s) => getServiceBySlug(s))
     .filter((s) => s != null)
+  const landingLinks = post.relatedLandings?.length
+    ? post.relatedLandings
+    : related.map((s) => ({
+        label: s.name,
+        href: `/services/${s.slug}`,
+      }))
   const morePosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2)
   const schema: Record<string, unknown>[] = [
     articleSchema(post) as Record<string, unknown>,
@@ -45,12 +52,17 @@ export default function BlogPost() {
     )
   }
 
+  const cta = post.cta || {
+    heading: 'Ready to turn this into an appointment?',
+    body: 'WhatsApp ALARA with what you read — we will help you book the matching service.',
+  }
+
   return (
     <>
       <SEO
         title={post.seoTitle}
         description={post.seoDescription}
-        keywords={`${post.title}, beauty tips Kasaragod, ALARA Beauty Parlour, best salon in Kasaragod`}
+        keywords={`${post.title}, beauty tips Kasaragod, ALARA Salon, beauty parlour Kasaragod`}
         path={`/blog/${post.slug}`}
         image={post.image}
         type="article"
@@ -73,6 +85,14 @@ export default function BlogPost() {
           >
             ASK ALARA ON WHATSAPP
           </ButtonLink>
+          <ButtonLink
+            to={`tel:${contact.phoneTel}`}
+            external
+            variant="secondary"
+            trackName="blogpost_call"
+          >
+            CALL {contact.phoneDisplay}
+          </ButtonLink>
         </div>
       </section>
 
@@ -92,6 +112,31 @@ export default function BlogPost() {
             ))}
           </div>
 
+          {post.sections?.map((section) => (
+            <section key={section.heading} className="mt-14">
+              <h2 className="font-serif text-3xl text-burgundy-deep md:text-4xl">
+                {section.heading}
+              </h2>
+              <div className="mt-5 space-y-4">
+                {section.paragraphs.map((p) => (
+                  <p
+                    key={p.slice(0, 40)}
+                    className="text-base leading-relaxed text-ink/80 md:text-lg"
+                  >
+                    {p}
+                  </p>
+                ))}
+              </div>
+              {section.bullets?.length ? (
+                <ul className="mt-5 list-disc space-y-2 pl-5 text-base text-ink/75 md:text-lg">
+                  {section.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+
           {post.faqs?.length ? (
             <div className="mt-16">
               <SectionHeading eyebrow="From this piece" title="Quick answers." />
@@ -107,19 +152,19 @@ export default function BlogPost() {
             </div>
           ) : null}
 
-          {related.length > 0 ? (
+          {landingLinks.length > 0 ? (
             <div className="mt-16 border-t border-burgundy/10 pt-12">
               <p className="text-[11px] uppercase tracking-[0.16em] text-burgundy/50">
-                Related services
+                Continue with ALARA
               </p>
               <ul className="mt-4 space-y-3">
-                {related.map((service) => (
-                  <li key={service.slug}>
+                {landingLinks.map((link) => (
+                  <li key={link.href}>
                     <Link
-                      to={`/services/${service.slug}`}
+                      to={link.href}
                       className="font-serif text-2xl text-burgundy-deep hover:text-burgundy"
                     >
-                      {service.name} →
+                      {link.label} →
                     </Link>
                   </li>
                 ))}
@@ -157,13 +202,10 @@ export default function BlogPost() {
         <FloralCorner className="absolute left-0 top-0 w-52" tone="gold" />
         <div className="relative mx-auto max-w-3xl">
           <h2 className="font-serif text-4xl text-ivory md:text-5xl">
-            Ready to turn this into an appointment?
+            {cta.heading}
           </h2>
-          <p className="mt-5 text-ivory/70">
-            WhatsApp ALARA with what you read — we will help you book the
-            matching service.
-          </p>
-          <div className="mt-8 flex justify-center">
+          <p className="mt-5 text-ivory/70">{cta.body}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.book)}
               external
@@ -172,6 +214,9 @@ export default function BlogPost() {
               trackName="blogpost_cta_whatsapp"
             >
               WHATSAPP ALARA
+            </ButtonLink>
+            <ButtonLink to="/contact" variant="ghost">
+              CONTACT
             </ButtonLink>
           </div>
         </div>

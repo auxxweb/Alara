@@ -1,19 +1,332 @@
+export type BlogSection = {
+  heading: string
+  paragraphs: string[]
+  bullets?: string[]
+}
+
 export type BlogPost = {
   slug: string
   title: string
   excerpt: string
   category: string
   date: string
+  dateModified?: string
   author: string
   image: string
   seoTitle: string
   seoDescription: string
   relatedServiceSlugs: string[]
+  /** Preferred commercial landing links for Month 1 SEO */
+  relatedLandings?: { label: string; href: string }[]
   body: string[]
+  sections?: BlogSection[]
   faqs?: { q: string; a: string }[]
+  cta?: { heading: string; body: string }
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'how-to-choose-best-bridal-makeup-artist-kasaragod',
+    title: 'How to Choose the Best Bridal Makeup Artist in Kasaragod',
+    excerpt:
+      'A practical checklist for brides comparing bridal makeup artists in Kasaragod — portfolio, trial, skin prep and wedding-day planning.',
+    category: 'Bridal',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/bridal-makeup.jpg',
+    seoTitle: 'How to Choose a Bridal Makeup Artist in Kasaragod | ALARA',
+    seoDescription:
+      'Choosing bridal makeup in Kasaragod? Learn what to ask about portfolio, trials, skin prep and timing — then enquire with ALARA on MG Road.',
+    relatedServiceSlugs: ['bridal-makeup'],
+    relatedLandings: [
+      { label: 'Bridal makeup in Kasaragod', href: '/bridal-makeup-kasaragod' },
+      { label: 'Facial & skincare', href: '/facial-skincare-kasaragod' },
+      { label: 'Contact ALARA', href: '/contact' },
+    ],
+    body: [
+      'Finding bridal makeup in Kasaragod is easier when you know what “good” looks like for your wedding — not only what looks good on someone else’s feed.',
+    ],
+    sections: [
+      {
+        heading: 'What to look for in a bridal makeup artist',
+        paragraphs: [
+          'Start with communication. A bridal makeup artist should ask about your outfit, jewellery, photography and how defined you want the look to feel in person versus on camera.',
+          'Portfolio matters, but so does variety. Look for finishes close to your skin tone and style — not only heavily filtered images.',
+        ],
+      },
+      {
+        heading: 'Portfolio, makeup style and longevity',
+        paragraphs: [
+          'Ask how the artist approaches HD or long-wear techniques for Kerala weather and long celebration days. Clarity about products and finish is a good sign.',
+          'If you prefer soft glam versus fuller glam, say so early. The best bridal makeup feels intentional, not accidental.',
+        ],
+      },
+      {
+        heading: 'Trial and consultation',
+        paragraphs: [
+          'When time allows, a trial helps refine colour, coverage and mood before the wedding morning. Bring references and notes from your photographer if you have them.',
+          'At ALARA, bridal journeys typically begin with consultation — listening first so the look feels like you.',
+        ],
+      },
+      {
+        heading: 'Skin preparation and hair',
+        paragraphs: [
+          'Gentle, consistent skincare usually supports a smoother makeup finish. Avoid aggressive new products in the final days unless advised.',
+          'If you also want hair styling or treatments, mention that when you enquire so the salon can guide what can be arranged for your day.',
+        ],
+      },
+      {
+        heading: 'Questions to ask before booking',
+        paragraphs: ['Use this short list in WhatsApp or during a visit:'],
+        bullets: [
+          'Are you available on my wedding date and for which events?',
+          'Can we do a consultation or trial?',
+          'How should I prepare my skin?',
+          'What should I bring on the day?',
+          'How do we confirm timing and arrival?',
+        ],
+      },
+      {
+        heading: 'Plan your bridal enquiry with ALARA',
+        paragraphs: [
+          'ALARA Beauty Parlour & Wellness Centre on MG Road offers bridal, engagement and reception makeup with a calm, premium approach. Explore bridal makeup in Kasaragod and message us with your date.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'When should I book bridal makeup in Kasaragod?',
+        a: 'As soon as your date is fixed — especially for busy wedding months. WhatsApp ALARA to check availability.',
+      },
+      {
+        q: 'Do I need a bridal makeup trial?',
+        a: 'A trial helps when time allows. If your schedule is tight, a detailed consultation with clear references still helps a lot.',
+      },
+    ],
+    cta: {
+      heading: 'Planning your bridal look?',
+      body: 'Explore ALARA’s bridal makeup services in Kasaragod and enquire about your wedding makeup consultation.',
+    },
+  },
+  {
+    slug: 'nanoplastia-kasaragod-guide',
+    title: 'Nanoplastia in Kasaragod: What You Should Know Before Your Hair Treatment',
+    excerpt:
+      'A clear, pressure-free guide to nanoplastia hair treatment in Kasaragod — process, suitability, aftercare and questions to ask.',
+    category: 'Hair',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/hair-treatments.jpg',
+    seoTitle: 'Nanoplastia in Kasaragod Guide | ALARA Salon',
+    seoDescription:
+      'Learn what nanoplastia involves, who may consider it, and how to prepare. Enquire with ALARA in Kasaragod for a hair consultation.',
+    relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Nanoplastia in Kasaragod', href: '/nanoplastia-kasaragod' },
+      { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
+      { label: 'Contact ALARA', href: '/contact' },
+    ],
+    body: [
+      'Nanoplastia is one of the hair treatments guests ask about when they want softer, more manageable hair — especially with Kerala’s humidity.',
+    ],
+    sections: [
+      {
+        heading: 'What nanoplastia is (in plain language)',
+        paragraphs: [
+          'Nanoplastia is a professional salon treatment aimed at improving softness, shine and manageability. It is not a home kit, and it is not identical for every hair type.',
+          'At ALARA it sits alongside smoothening, keratin, hair Botox, permanent blow dry and hair spa — chosen after conversation, not by default.',
+        ],
+      },
+      {
+        heading: 'What the process involves',
+        paragraphs: [
+          'Expect consultation and hair assessment first. Treatment steps and timing depend on hair length and condition, so we confirm details when you enquire.',
+        ],
+      },
+      {
+        heading: 'Who may consider it',
+        paragraphs: [
+          'Guests often explore nanoplastia for frizz, dryness or hard-to-style hair. Colour history and breakage matter — suitability should be checked in person.',
+        ],
+      },
+      {
+        heading: 'Aftercare and realistic expectations',
+        paragraphs: [
+          'Aftercare usually means gentler washing habits and products suited to treated hair. Results vary. Avoid promises like “permanent straight hair” or “guaranteed identical results.”',
+        ],
+      },
+      {
+        heading: 'Questions to ask your salon',
+        paragraphs: [],
+        bullets: [
+          'Is nanoplastia suitable for my hair history?',
+          'How should I prepare before the appointment?',
+          'What aftercare do you recommend?',
+          'How does this compare with keratin or smoothening for my goal?',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is nanoplastia the same as keratin?',
+        a: 'No. Both can support manageability, but they are chosen for different goals and hair conditions. ALARA helps you compare during consultation.',
+      },
+      {
+        q: 'Can I colour my hair around nanoplastia?',
+        a: 'Sometimes, with careful sequencing. Tell us your colour plans when you enquire.',
+      },
+    ],
+    cta: {
+      heading: 'Thinking about nanoplastia?',
+      body: 'Read ALARA’s nanoplastia page or WhatsApp us with a photo of your hair to discuss suitability.',
+    },
+  },
+  {
+    slug: 'hair-treatments-kasaragod-guide',
+    title: 'Hair Treatments in Kasaragod: How to Choose the Right Treatment for Your Hair',
+    excerpt:
+      'Compare keratin, smoothening, nanoplastia, hair spa and more — a calm guide for guests choosing hair treatments in Kasaragod.',
+    category: 'Hair Care',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/hair-treatments.jpg',
+    seoTitle: 'Hair Treatments in Kasaragod — How to Choose | ALARA',
+    seoDescription:
+      'Not sure between keratin, smoothening, nanoplastia or hair spa? Learn how ALARA helps guests in Kasaragod choose the right hair treatment.',
+    relatedServiceSlugs: ['hair-treatments', 'haircut-hair-colour'],
+    relatedLandings: [
+      { label: 'Hair treatments in Kasaragod', href: '/hair-treatments-kasaragod' },
+      { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+      { label: 'Hair salon services', href: '/hair-salon-kasaragod' },
+    ],
+    body: [
+      'Choosing a hair treatment is simpler when you start with your goal — less frizz, softer feel, easier styling, or a restorative spa refresh.',
+    ],
+    sections: [
+      {
+        heading: 'Match the treatment to your goal',
+        paragraphs: [
+          'Smoothening and keratin are often discussed for manageability. Nanoplastia and hair Botox are frequently explored when hair needs a more restorative conversation. Hair spa supports refresh and softness without always being a transformation treatment.',
+        ],
+      },
+      {
+        heading: 'Treatments offered at ALARA',
+        paragraphs: ['Our hair treatment menu includes:'],
+        bullets: [
+          'Hair smoothening',
+          'Keratin',
+          'Hair Botox',
+          'Nanoplastia',
+          'Permanent blow dry',
+          'Hair spa',
+        ],
+      },
+      {
+        heading: 'Humidity, colour and daily routine',
+        paragraphs: [
+          'Kerala weather and heat styling change how hair behaves. Share how you wash and style hair daily, and whether you colour regularly, so recommendations stay realistic.',
+        ],
+      },
+      {
+        heading: 'When to combine with cut or colour',
+        paragraphs: [
+          'A fresh cut can change how a treatment wears. Colour and treatment may need sequencing. Ask ALARA to plan the order rather than booking everything blindly on one day.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Which treatment is best for frizzy hair?',
+        a: 'It depends on your hair’s condition. WhatsApp ALARA with a photo for personalised guidance.',
+      },
+      {
+        q: 'How often should I get a hair spa?',
+        a: 'Frequency depends on your hair and other services. Ask for a sensible rhythm during your visit.',
+      },
+    ],
+    cta: {
+      heading: 'Ready to choose a hair treatment?',
+      body: 'Explore hair treatments at ALARA in Kasaragod, or message us to compare options for your hair.',
+    },
+  },
+  {
+    slug: 'bridal-beauty-preparation-kasaragod',
+    title: 'Bridal Beauty Preparation Checklist for Brides in Kasaragod',
+    excerpt:
+      'A practical bridal beauty timeline for Kasaragod weddings — skin, hair, trials, makeup planning and wedding-day essentials.',
+    category: 'Bridal',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/bridal-makeup.jpg',
+    seoTitle: 'Bridal Beauty Preparation Checklist | Kasaragod | ALARA',
+    seoDescription:
+      'Prepare for bridal makeup in Kasaragod with a simple checklist — weeks-before care, trials, hair, skin and wedding-day timing with ALARA.',
+    relatedServiceSlugs: ['bridal-makeup', 'facial-treatments'],
+    relatedLandings: [
+      { label: 'Bridal makeup in Kasaragod', href: '/bridal-makeup-kasaragod' },
+      { label: 'Facial & skincare', href: '/facial-skincare-kasaragod' },
+      { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
+    ],
+    body: [
+      'Bridal beauty feels calmer when you spread decisions across weeks — not the morning of the wedding.',
+    ],
+    sections: [
+      {
+        heading: 'Weeks before the wedding',
+        paragraphs: [
+          'Lock your makeup artist date early. Gather outfit and jewellery notes. Begin gentle skincare consistency rather than sudden product changes.',
+        ],
+        bullets: [
+          'Confirm bridal makeup availability',
+          'Share references and event list (engagement, ceremony, reception)',
+          'Plan facials or clean-ups earlier in the timeline if needed',
+        ],
+      },
+      {
+        heading: 'Hair preparation',
+        paragraphs: [
+          'If you want a treatment such as spa care, smoothening or nanoplastia, ask when it should sit relative to colour and the wedding week. Avoid experimental chemical services too close to the day unless advised.',
+        ],
+      },
+      {
+        heading: 'Trial, consultation and makeup planning',
+        paragraphs: [
+          'Use consultation to decide coverage, colour story and how bold you want features to read in photos. A trial, when possible, removes wedding-morning surprises.',
+        ],
+      },
+      {
+        heading: 'Wedding-day preparation',
+        paragraphs: [
+          'Arrive with clean skin. Bring jewellery that frames the face if it affects makeup. Confirm call time the day before. Keep emergency essentials simple: blotting papers, lip product, and a small mirror.',
+        ],
+      },
+      {
+        heading: 'Booking timeline with ALARA',
+        paragraphs: [
+          'WhatsApp ALARA with your wedding date and the looks you need. We will help you plan bridal makeup — and, if you wish, skin or hair support around it — from our salon on MG Road, Kasaragod.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How far in advance should I book bridal makeup?',
+        a: 'As early as you can after fixing the date. Peak seasons fill faster.',
+      },
+      {
+        q: 'Should I get a facial the week of the wedding?',
+        a: 'Often it is wiser earlier. Ask ALARA what fits your skin so you avoid last-minute irritation.',
+      },
+    ],
+    cta: {
+      heading: 'Ready to plan bridal beauty?',
+      body: 'Explore bridal makeup at ALARA in Kasaragod and send your wedding date on WhatsApp.',
+    },
+  },
+  // --- Earlier supporting posts (kept) ---
   {
     slug: 'best-hair-treatments-kasaragod',
     title: 'Best Hair Treatments for Smooth Hair in Kasaragod',
@@ -28,6 +341,10 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Explore keratin, smoothening and hair treatments in Kasaragod. Learn how ALARA helps you choose the right transformation.',
     relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Hair treatments in Kasaragod', href: '/hair-treatments-kasaragod' },
+      { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+    ],
     body: [
       'Smooth, healthy-looking hair starts with understanding your hair type and lifestyle. At ALARA in Kasaragod, we guide guests through options like smoothening, keratin, Botox and nanoplastia based on what you want to achieve.',
       'If your hair feels frizzy in Kerala’s humidity, a professional smoothing or keratin ritual can help improve manageability. If you want deeper restoration and shine, Botox or nanoplastia may be discussed during consultation.',
@@ -55,6 +372,9 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Compare keratin, hair smoothening, Botox and nanoplastia. Expert guidance from ALARA Beauty Parlour, Kasaragod.',
     relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Hair treatments guide', href: '/hair-treatments-kasaragod' },
+    ],
     body: [
       'Choosing a hair treatment is easier when you start with your goal: softer texture, less frizz, longer-lasting smoothness, or a deeper restorative finish.',
       'Smoothening and keratin are popular for guests seeking manageability. Botox and nanoplastia are often explored when hair needs more intensive care and shine.',
@@ -76,6 +396,13 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Prepare for bridal makeup with ALARA’s guide — trials, skincare timing and wedding-day confidence in Kasaragod.',
     relatedServiceSlugs: ['bridal-makeup'],
+    relatedLandings: [
+      { label: 'Bridal makeup in Kasaragod', href: '/bridal-makeup-kasaragod' },
+      {
+        label: 'Bridal beauty checklist',
+        href: '/blog/bridal-beauty-preparation-kasaragod',
+      },
+    ],
     body: [
       'A beautiful bridal look begins weeks before the wedding. Start with a consultation so we understand your outfit, jewellery, photography style and preferred finish.',
       'Schedule a trial when possible. It helps refine colour, coverage and the overall mood of your makeup before the big day.',
@@ -97,6 +424,9 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Compare keratin and hair smoothening treatments. Find the right option at ALARA Beauty Parlour, Kasaragod.',
     relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Hair treatments in Kasaragod', href: '/hair-treatments-kasaragod' },
+    ],
     body: [
       'Keratin and hair smoothening are both designed to improve softness and reduce frizz — but the right choice depends on your hair and expectations.',
       'During consultation at ALARA, we discuss how your hair behaves in humidity, how often you style it, and the finish you prefer.',
@@ -118,6 +448,10 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Bridal skincare preparation tips from ALARA Beauty Parlour & Wellness Centre in Kasaragod.',
     relatedServiceSlugs: ['facial-treatments', 'bridal-makeup'],
+    relatedLandings: [
+      { label: 'Facial & skincare', href: '/facial-skincare-kasaragod' },
+      { label: 'Bridal makeup', href: '/bridal-makeup-kasaragod' },
+    ],
     body: [
       'Glowing bridal makeup sits best on skin that has been cared for consistently. Begin facial and clean-up rituals early rather than rushing in the final week.',
       'ALARA can help you plan facials, brightening care and D-tan services around your wedding timeline.',
@@ -139,6 +473,9 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Discover facial options at ALARA in Kasaragod — Hydra, O3, diamond and brightening facials guided by your skin needs.',
     relatedServiceSlugs: ['facial-treatments', 'skin-treatments'],
+    relatedLandings: [
+      { label: 'Facial & skincare in Kasaragod', href: '/facial-skincare-kasaragod' },
+    ],
     body: [
       'Not every facial suits every skin. Dryness, dullness, congestion and early signs of ageing each call for a different approach.',
       'At ALARA, we discuss your concerns first — then recommend options such as Hydra facial, O3 facial, diamond facial or brightening rituals.',
@@ -150,3 +487,11 @@ export const blogPosts: BlogPost[] = [
 
 export const getPostBySlug = (slug: string) =>
   blogPosts.find((p) => p.slug === slug)
+
+/** Month 1 featured articles (for homepage / blog highlights) */
+export const month1ArticleSlugs = [
+  'how-to-choose-best-bridal-makeup-artist-kasaragod',
+  'nanoplastia-kasaragod-guide',
+  'hair-treatments-kasaragod-guide',
+  'bridal-beauty-preparation-kasaragod',
+] as const

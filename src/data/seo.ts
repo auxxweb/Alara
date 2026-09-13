@@ -16,18 +16,18 @@ const salonKw =
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'Best Beauty Parlour & Salon in Kasaragod | ALARA',
+    title: 'Beauty Salon in Kasaragod | ALARA Salon',
     description:
-      'ALARA Beauty Parlour & Wellness Centre — the premium salon on MG Road, Kasaragod. Bridal makeup, hair treatments, facials, nails & grooming since 2017. Book your visit today.',
-    keywords: `${salonKw}, bridal makeup Kasaragod, hair spa Kasaragod, keratin Kasaragod`,
+      'ALARA is a beauty salon and parlour in Kasaragod on MG Road — bridal makeup, hair treatments, nanoplastia, facials and wellness since 2017. Call or WhatsApp to enquire.',
+    keywords: `${salonKw}, beauty salon in Kasaragod, beauty parlour in Kasaragod, ladies salon in Kasaragod, salon in Kasaragod`,
     image: images.og,
   },
   about: {
     path: '/about',
-    title: 'About ALARA | Best Beauty Salon in Kasaragod Since 2017',
+    title: 'About ALARA Salon Kasaragod | Beauty Parlour Since 2017',
     description:
-      'Since 2017, ALARA has been Kasaragod’s trusted beauty, salon, grooming and wellness destination on MG Road. Feel beautiful. Feel confident. Stay with Alara.',
-    keywords: `${salonKw}, about ALARA, beauty centre Kasaragod since 2017`,
+      'Learn about ALARA Beauty Parlour & Wellness Centre — a ladies beauty salon in Kasaragod on MG Road since 2017. Care-first hair, skin, bridal and grooming.',
+    keywords: `${salonKw}, ALARA Salon Kasaragod, ladies salon Kasaragod, about ALARA`,
     image: images.pageHeroes.about,
   },
   services: {
@@ -39,12 +39,11 @@ export const pageSeo = {
     image: images.pageHeroes.services,
   },
   bridal: {
-    /** Canonical bridal URL — /bridal redirects here to avoid duplicate indexing */
-    path: '/services/bridal-makeup',
-    title: 'Bridal Makeup in Kasaragod | ALARA Beauty Parlour',
+    path: '/bridal-makeup-kasaragod',
+    title: 'Bridal Makeup in Kasaragod | ALARA Salon',
     description:
-      'Bridal, engagement and reception makeup at ALARA — Kasaragod’s premium beauty parlour on MG Road. HD, long-wear looks composed for your day.',
-    keywords: `${salonKw}, bridal makeup Kasaragod, wedding makeup MG Road, engagement makeup Kerala`,
+      'Looking for bridal makeup in Kasaragod? ALARA offers HD bridal, engagement and reception makeup on MG Road. Enquire about your wedding makeup consultation.',
+    keywords: `${salonKw}, bridal makeup Kasaragod, bridal makeup artist Kasaragod, wedding makeup Kasaragod`,
     image: images.pageHeroes.bridal,
   },
   offers: {
@@ -121,9 +120,9 @@ export const pageSeo = {
   },
   contact: {
     path: '/contact',
-    title: 'Contact ALARA | Beauty Parlour MG Road Kasaragod',
-    description: `Visit the best salon in Kasaragod at ${contact.address.full}. Call ${contact.phonesDisplay}. Open ${contact.hoursShort}.`,
-    keywords: `${salonKw}, ALARA contact, MG Road beauty parlour, Mariyam Trade Centre salon`,
+    title: 'ALARA Salon Kasaragod | Contact, WhatsApp & Directions',
+    description: `Contact ALARA Salon in Kasaragod at ${contact.address.full}. Call ${contact.phonesDisplay} or WhatsApp to enquire. Open ${contact.hoursShort}.`,
+    keywords: `${salonKw}, ALARA Salon Kasaragod, ALARA contact, MG Road beauty parlour`,
     image: images.pageHeroes.contact,
   },
   privacy: {

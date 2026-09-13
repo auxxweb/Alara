@@ -130,6 +130,7 @@ export function articleSchema(post: {
   title: string
   excerpt: string
   date: string
+  dateModified?: string
   image: string
   slug: string
 }) {
@@ -139,6 +140,7 @@ export function articleSchema(post: {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.dateModified || post.date,
     image: post.image.startsWith('http')
       ? post.image
       : `${SITE_URL}${post.image.startsWith('/') ? '' : '/'}${post.image}`,
@@ -164,6 +166,8 @@ export function serviceSchema(service: {
   description: string
   slug: string
   image?: string
+  /** Override path when the commercial URL is not /services/{slug} */
+  urlPath?: string
 }) {
   const image = service.image
     ? service.image.startsWith('http')
@@ -171,12 +175,14 @@ export function serviceSchema(service: {
       : `${SITE_URL}${service.image.startsWith('/') ? '' : '/'}${service.image}`
     : undefined
 
+  const pagePath = service.urlPath || `/services/${service.slug}`
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.name,
     description: service.description,
-    url: `${SITE_URL}/services/${service.slug}`,
+    url: `${SITE_URL}${pagePath}`,
     ...(image ? { image } : {}),
     provider: {
       '@type': 'BeautySalon',

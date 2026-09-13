@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { useEnquiry } from '@/context/EnquiryContext'
 import { getServiceBySlug, services } from '@/data/services'
+import { pathForServiceSlug } from '@/data/commercialLandings'
 import { createWhatsAppLink } from '@/utils/whatsapp'
 import NotFound from '@/pages/NotFound'
 
@@ -173,7 +174,7 @@ export default function ServiceDetail() {
             {others.map((item) => (
               <Link
                 key={item.id}
-                to={`/services/${item.slug}`}
+                to={pathForServiceSlug(item.slug)}
                 className="group overflow-hidden rounded-lg bg-ivory"
               >
                 <img

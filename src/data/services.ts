@@ -301,7 +301,7 @@ export const signatureExperiences = [
     cta: 'BOOK HAIR TRANSFORMATION',
     whatsappMessage:
       'Hi ALARA, I would like to enquire about a Signature Hair Transformation.',
-    link: '/services/hair-treatments',
+    link: '/hair-treatments-kasaragod',
   },
   {
     id: 'bridal-signature',
@@ -312,7 +312,7 @@ export const signatureExperiences = [
     imagePosition: 'center' as const,
     cta: 'BOOK BRIDAL CONSULTATION',
     whatsappMessage: 'Hi ALARA, I would like to enquire about bridal makeup.',
-    link: '/services/bridal-makeup',
+    link: '/bridal-makeup-kasaragod',
   },
   {
     id: 'facial-ritual',
@@ -323,7 +323,7 @@ export const signatureExperiences = [
     imagePosition: 'center' as const,
     cta: 'EXPLORE FACIALS',
     whatsappMessage: 'Hi ALARA, I would like to enquire about facial treatments.',
-    link: '/services/facial-treatments',
+    link: '/facial-skincare-kasaragod',
   },
   {
     id: 'colour-transformation',
@@ -335,7 +335,7 @@ export const signatureExperiences = [
     cta: 'BOOK COLOUR SERVICE',
     whatsappMessage:
       'Hi ALARA, I would like to enquire about hair colour services.',
-    link: '/services/haircut-hair-colour',
+    link: '/hair-salon-kasaragod',
   },
   {
     id: 'complete-makeover',

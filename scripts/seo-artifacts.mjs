@@ -56,6 +56,8 @@ function loadServiceRoutes() {
       const seoTitle = extractSingleQuoted(block, 'seoTitle')
       const seoDescription = extractSingleQuoted(block, 'seoDescription')
       if (!slug || !seoTitle || !seoDescription) return null
+      // Bridal commercial URL is /bridal-makeup-kasaragod (avoid duplicate sitemap entry)
+      if (slug === 'bridal-makeup') return null
       return {
         path: `/services/${slug}`,
         title: seoTitle,
@@ -101,9 +103,9 @@ function staticRoutes() {
   return [
     {
       path: '/',
-      title: 'Best Beauty Parlour & Salon in Kasaragod | ALARA',
+      title: 'Beauty Salon in Kasaragod | ALARA Salon',
       description:
-        'ALARA Beauty Parlour & Wellness Centre — the premium salon on MG Road, Kasaragod. Bridal makeup, hair treatments, facials, nails & grooming since 2017. Book your visit today.',
+        'ALARA is a beauty salon and parlour in Kasaragod on MG Road — bridal makeup, hair treatments, nanoplastia, facials and wellness since 2017. Call or WhatsApp to enquire.',
       image: '/images/brand/og-thumbnail.jpg',
       priority: '1.0',
       changefreq: 'weekly',
@@ -111,13 +113,13 @@ function staticRoutes() {
     },
     {
       path: '/about',
-      title: 'About ALARA | Best Beauty Salon in Kasaragod Since 2017',
+      title: 'About ALARA Salon Kasaragod | Beauty Parlour Since 2017',
       description:
-        'Since 2017, ALARA has been Kasaragod’s trusted beauty, salon, grooming and wellness destination on MG Road. Feel beautiful. Feel confident. Stay with Alara.',
+        'Learn about ALARA Beauty Parlour & Wellness Centre — a ladies beauty salon in Kasaragod on MG Road since 2017. Care-first hair, skin, bridal and grooming.',
       image: '/images/brand/og-thumbnail.jpg',
       priority: '0.8',
       changefreq: 'monthly',
-      h1: 'About ALARA',
+      h1: 'ALARA Salon in Kasaragod — care since 2017',
     },
     {
       path: '/services',
@@ -128,6 +130,56 @@ function staticRoutes() {
       priority: '0.9',
       changefreq: 'weekly',
       h1: 'Beauty Services in Kasaragod',
+    },
+    {
+      path: '/bridal-makeup-kasaragod',
+      title: 'Bridal Makeup in Kasaragod | ALARA Salon',
+      description:
+        'Looking for bridal makeup in Kasaragod? ALARA offers HD bridal, engagement and reception makeup on MG Road. Enquire about your wedding makeup consultation.',
+      image: '/images/services/bridal-makeup.jpg',
+      priority: '1.0',
+      changefreq: 'weekly',
+      h1: 'Bridal Makeup in Kasaragod',
+    },
+    {
+      path: '/nanoplastia-kasaragod',
+      title: 'Nanoplastia in Kasaragod | ALARA Salon',
+      description:
+        'Curious about nanoplastia in Kasaragod? Learn what the treatment involves, who may consider it, and enquire with ALARA on MG Road for a hair consultation.',
+      image: '/images/services/hair-treatments.jpg',
+      priority: '0.95',
+      changefreq: 'weekly',
+      h1: 'Nanoplastia in Kasaragod',
+    },
+    {
+      path: '/hair-treatments-kasaragod',
+      title: 'Hair Treatments in Kasaragod | ALARA Salon',
+      description:
+        'Explore hair treatments in Kasaragod at ALARA — keratin, smoothening, nanoplastia, hair spa and more. Enquire for guidance that fits your hair goals.',
+      image: '/images/services/hair-treatments.jpg',
+      priority: '0.95',
+      changefreq: 'weekly',
+      h1: 'Hair Treatments in Kasaragod',
+    },
+    {
+      path: '/hair-salon-kasaragod',
+      title: 'Hair Salon in Kasaragod | ALARA Salon',
+      description:
+        'Looking for a hair salon in Kasaragod? ALARA offers haircuts, hair colouring, highlights and styling on MG Road. Enquire or WhatsApp to book.',
+      image: '/images/services/hair-colour.jpg',
+      priority: '0.9',
+      changefreq: 'weekly',
+      h1: 'Hair Salon in Kasaragod',
+    },
+    {
+      path: '/facial-skincare-kasaragod',
+      title: 'Facial & Skincare in Kasaragod | ALARA Salon',
+      description:
+        'Book facial and skincare services in Kasaragod at ALARA — Hydra, O3, diamond, brightening and skin-focused care on MG Road. Enquire today.',
+      image: '/images/services/facials.jpg',
+      priority: '0.9',
+      changefreq: 'weekly',
+      h1: 'Facial & Skincare in Kasaragod',
     },
     {
       path: '/offers',
@@ -221,13 +273,13 @@ function staticRoutes() {
     },
     {
       path: '/contact',
-      title: 'Contact ALARA | Beauty Parlour MG Road Kasaragod',
+      title: 'ALARA Salon Kasaragod | Contact, WhatsApp & Directions',
       description:
-        'Visit the best salon in Kasaragod at Mariyam Trade Centre, 2nd Floor, Opposite New Bustand, MG Road, Kasaragod, Kerala – 671121. Call 6364 401260 / 98468 70088. Open Mon–Sun · 10:00 AM – 6:30 PM.',
+        'Contact ALARA Salon in Kasaragod at Mariyam Trade Centre, 2nd Floor, Opposite New Bustand, MG Road, Kasaragod, Kerala – 671121. Call 6364 401260 / 98468 70088 or WhatsApp to enquire. Open Mon–Sun · 10:00 AM – 6:30 PM.',
       image: '/images/brand/og-thumbnail.jpg',
       priority: '0.8',
       changefreq: 'monthly',
-      h1: 'Contact ALARA',
+      h1: 'Contact ALARA Salon in Kasaragod',
     },
     {
       path: '/privacy-policy',
@@ -474,27 +526,35 @@ export function generateSeoArtifacts({ distDir, origin, customDomain }) {
     writeRouteShell(dist, route, template, site)
   }
 
-  // Soft redirect shell for legacy /bridal → canonical service URL
-  const bridalCanonical = pages.find((r) => r.path === '/services/bridal-makeup')
+  // Soft redirect shells for legacy bridal URLs → /bridal-makeup-kasaragod
+  const bridalCanonical = pages.find((r) => r.path === '/bridal-makeup-kasaragod')
   if (bridalCanonical) {
-    const redirectHtml = injectRouteMeta(
-      template,
-      {
-        ...bridalCanonical,
-        path: '/bridal',
-        title: bridalCanonical.title,
-        description: bridalCanonical.description,
-      },
-      site,
-    ).replace(
-      /<link rel="canonical" href="[^"]*" \/>/,
-      `<link rel="canonical" href="${site}/services/bridal-makeup" />
-    <meta http-equiv="refresh" content="0;url=${site}/services/bridal-makeup" />`,
-    )
-    fs.writeFileSync(path.join(dist, 'bridal.html'), redirectHtml)
+    const makeRedirect = (fromPath) => {
+      const redirectHtml = injectRouteMeta(
+        template,
+        {
+          ...bridalCanonical,
+          path: fromPath,
+          title: bridalCanonical.title,
+          description: bridalCanonical.description,
+        },
+        site,
+      ).replace(
+        /<link rel="canonical" href="[^"]*" \/>/,
+        `<link rel="canonical" href="${site}/bridal-makeup-kasaragod" />
+    <meta http-equiv="refresh" content="0;url=${site}/bridal-makeup-kasaragod" />`,
+      )
+      const rel = `${fromPath.replace(/^\//, '')}.html`
+      const outPath = path.join(dist, rel)
+      fs.mkdirSync(path.dirname(outPath), { recursive: true })
+      fs.writeFileSync(outPath, redirectHtml)
+    }
+    makeRedirect('/bridal')
+    makeRedirect('/services/bridal-makeup')
   }
 
   const urls = sitemapRoutes
+    .filter((r) => r.path !== '/bridal' && r.path !== '/services/bridal-makeup')
     .map((route) => {
       const loc = route.path === '/' ? `${site}/` : `${site}${route.path}`
       return `  <url><loc>${loc}</loc><changefreq>${route.changefreq}</changefreq><priority>${route.priority}</priority></url>`
@@ -510,8 +570,10 @@ export function generateSeoArtifacts({ distDir, origin, customDomain }) {
   fs.writeFileSync(path.join(rootDir, 'public/robots.txt'), robots)
 
   return {
-    routeCount: pages.length + 1, // + bridal redirect shell
-    sitemapCount: sitemapRoutes.length,
+    routeCount: pages.length + 2,
+    sitemapCount: sitemapRoutes.filter(
+      (r) => r.path !== '/bridal' && r.path !== '/services/bridal-makeup',
+    ).length,
   }
 }
 
