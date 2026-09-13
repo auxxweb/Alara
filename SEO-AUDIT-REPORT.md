@@ -193,4 +193,4 @@ No invented awards, fake reviews, or fabricated social profiles.
 - [x] Production build successful (`npm run build:site`)  
 - [x] Local static validation: important shells return **200**; unknown path returns **404**; sitemap has 31 URLs; `/bridal` canonicalizes to `/services/bridal-makeup`  
 - [x] Reports created  
-- [ ] Live re-check of HTTP 200 on deep URLs **after deploy** (manual / post-publish)
+- [x] Live re-check (2026-09-13): deep routes return **200** after GitHub Pages trailing-slash redirect (`/about` → `/about/`); sitemap live with **31** URLs and service pages; unique About title + canonical present
