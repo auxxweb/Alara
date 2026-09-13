@@ -433,9 +433,12 @@ function writeRouteShell(dist, route, template, origin) {
     fs.writeFileSync(path.join(dist, 'index.html'), html)
     return
   }
-  const dir = path.join(dist, route.path.replace(/^\//, ''))
-  fs.mkdirSync(dir, { recursive: true })
-  fs.writeFileSync(path.join(dir, 'index.html'), html)
+  // Prefer foo.html over foo/index.html so GitHub Pages serves /foo with HTTP 200
+  // (no 301 redirect to /foo/).
+  const rel = `${route.path.replace(/^\//, '')}.html`
+  const outPath = path.join(dist, rel)
+  fs.mkdirSync(path.dirname(outPath), { recursive: true })
+  fs.writeFileSync(outPath, html)
 }
 
 export function generateSeoArtifacts({ distDir, origin, customDomain }) {
@@ -488,9 +491,7 @@ export function generateSeoArtifacts({ distDir, origin, customDomain }) {
       `<link rel="canonical" href="${site}/services/bridal-makeup" />
     <meta http-equiv="refresh" content="0;url=${site}/services/bridal-makeup" />`,
     )
-    const bridalDir = path.join(dist, 'bridal')
-    fs.mkdirSync(bridalDir, { recursive: true })
-    fs.writeFileSync(path.join(bridalDir, 'index.html'), redirectHtml)
+    fs.writeFileSync(path.join(dist, 'bridal.html'), redirectHtml)
   }
 
   const urls = sitemapRoutes

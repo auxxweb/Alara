@@ -100,3 +100,12 @@ Meaningful technical SEO changes for https://alarasalon.com.
 **Reason:** Client/developer transparency.  
 **SEO Impact:** Process / governance only.
 
+---
+
+### 2026-09-14 — Prefer .html shells over /index.html on GitHub Pages
+
+**File:** `scripts/seo-artifacts.mjs`  
+**Change:** Write `about.html` (etc.) instead of `about/index.html` so `/about` returns HTTP 200 without a trailing-slash 301.  
+**Reason:** GitHub Pages redirected directory indexes (`/about` → `/about/`), adding an unnecessary hop for crawlers.  
+**SEO Impact:** Cleaner crawl path; canonical URLs without trailing slash match the 200 response.
+
