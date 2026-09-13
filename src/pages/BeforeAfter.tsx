@@ -50,8 +50,8 @@ export default function BeforeAfter() {
 
       <PageHero
         eyebrow="Transformations"
-        title="Before. After. The ALARA in between."
-        subtitle="Slide to compare. Results vary by hair, skin and the treatment you choose — we will guide you honestly."
+        title="Hair & beauty before and after in Kasaragod"
+        subtitle="Slide to compare. Results vary by hair, skin and the treatment you choose — we guide you honestly at ALARA on MG Road."
         backgroundImage={images.pageHeroes.beforeAfter}
       />
       <section className="section-pad bg-ivory py-8">
@@ -59,6 +59,19 @@ export default function BeforeAfter() {
           <Button showArrow onClick={() => openEnquiry()}>
             BOOK A CONSULTATION
           </Button>
+          <ButtonLink to="/hair-treatments-kasaragod" variant="secondary">
+            HAIR TREATMENTS
+          </ButtonLink>
+          <ButtonLink to="/keratin-treatment-kasaragod" variant="secondary">
+            KERATIN
+          </ButtonLink>
+          <ButtonLink
+            to={createWhatsAppLink(defaultWhatsAppMessages.general)}
+            external
+            variant="secondary"
+          >
+            WHATSAPP
+          </ButtonLink>
         </div>
       </section>
 

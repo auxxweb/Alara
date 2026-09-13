@@ -39,7 +39,12 @@ Search volumes are **not invented**. Priority is based on commercial + local int
 | facial salon Kasaragod | Commercial | `/facial-skincare-kasaragod` | MEDIUM |
 | skincare Kasaragod | Commercial | `/facial-skincare-kasaragod` | MEDIUM |
 | skin treatment Kasaragod | Commercial | `/facial-skincare-kasaragod` | MEDIUM |
-| party makeup Kasaragod | Commercial | `/bridal-makeup-kasaragod` (engagement/reception) | LOW–MED |
+| party makeup Kasaragod | Commercial | `/bridal-makeup-kasaragod` (engagement/reception) + engagement article | LOW–MED |
+| keratin treatment Kasaragod | Commercial | `/keratin-treatment-kasaragod` | HIGH |
+| keratin Kasaragod | Commercial | `/keratin-treatment-kasaragod` | HIGH |
+| hair smoothening Kasaragod | Commercial | `/hair-smoothening-kasaragod` | HIGH |
+| hair smoothing Kasaragod | Commercial | `/hair-smoothening-kasaragod` | MEDIUM |
+| engagement makeup Kasaragod | Commercial | Bridal landing + `/blog/engagement-party-makeup-kasaragod` | MEDIUM |
 | bridal beauty Kasaragod | Informational → Commercial | Blog checklist + bridal landing | MEDIUM |
 
 ## Supporting blog targets

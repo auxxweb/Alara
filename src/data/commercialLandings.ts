@@ -25,6 +25,7 @@ export type CommercialLanding = {
   sections: LandingSection[]
   faqs: LandingFaq[]
   related: { label: string; href: string }[]
+  relatedArticleSlugs?: string[]
   serviceSlug?: string
 }
 
@@ -133,6 +134,11 @@ export const commercialLandings: CommercialLanding[] = [
       { label: 'Salon gallery', href: '/gallery' },
       { label: 'Contact ALARA', href: '/contact' },
     ],
+    relatedArticleSlugs: [
+      'how-to-choose-best-bridal-makeup-artist-kasaragod',
+      'bridal-beauty-preparation-kasaragod',
+      'engagement-party-makeup-kasaragod',
+    ],
   },
   {
     id: 'nanoplastia',
@@ -225,9 +231,15 @@ export const commercialLandings: CommercialLanding[] = [
     ],
     related: [
       { label: 'Hair treatments in Kasaragod', href: '/hair-treatments-kasaragod' },
+      { label: 'Keratin treatment', href: '/keratin-treatment-kasaragod' },
       { label: 'Hair salon services', href: '/hair-salon-kasaragod' },
       { label: 'Before & after', href: '/before-after' },
       { label: 'Contact ALARA', href: '/contact' },
+    ],
+    relatedArticleSlugs: [
+      'nanoplastia-kasaragod-guide',
+      'hair-treatments-kasaragod-guide',
+      'keratin-treatment-kasaragod-guide',
     ],
   },
   {
@@ -305,9 +317,16 @@ export const commercialLandings: CommercialLanding[] = [
     ],
     related: [
       { label: 'Nanoplastia in Kasaragod', href: '/nanoplastia-kasaragod' },
+      { label: 'Keratin treatment', href: '/keratin-treatment-kasaragod' },
+      { label: 'Hair smoothening', href: '/hair-smoothening-kasaragod' },
       { label: 'Hair salon & colour', href: '/hair-salon-kasaragod' },
       { label: 'Current offers', href: '/offers' },
       { label: 'Contact ALARA', href: '/contact' },
+    ],
+    relatedArticleSlugs: [
+      'hair-treatments-kasaragod-guide',
+      'keratin-treatment-kasaragod-guide',
+      'hair-smoothening-vs-keratin-kasaragod',
     ],
   },
   {
@@ -379,8 +398,13 @@ export const commercialLandings: CommercialLanding[] = [
     related: [
       { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
       { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+      { label: 'Keratin treatment', href: '/keratin-treatment-kasaragod' },
       { label: 'Bridal makeup', href: '/bridal-makeup-kasaragod' },
       { label: 'Contact ALARA', href: '/contact' },
+    ],
+    relatedArticleSlugs: [
+      'hair-colour-preparation-kasaragod',
+      'hair-treatments-kasaragod-guide',
     ],
   },
   {
@@ -453,6 +477,164 @@ export const commercialLandings: CommercialLanding[] = [
       { label: 'Bridal makeup', href: '/bridal-makeup-kasaragod' },
       { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
       { label: 'Offers', href: '/offers' },
+      { label: 'Contact ALARA', href: '/contact' },
+    ],
+    relatedArticleSlugs: [
+      'prepare-skin-before-wedding',
+      'bridal-beauty-preparation-kasaragod',
+    ],
+  },
+  {
+    id: 'keratin',
+    path: '/keratin-treatment-kasaragod',
+    title: 'Keratin Treatment in Kasaragod | ALARA Salon',
+    description:
+      'Considering keratin treatment in Kasaragod? ALARA helps you understand suitability, aftercare and how keratin compares with smoothening or nanoplastia. Enquire on MG Road.',
+    keywords:
+      'keratin treatment Kasaragod, keratin Kasaragod, keratin hair treatment Kasaragod, hair smoothening Kasaragod, frizz hair treatment Kasaragod',
+    h1: 'Keratin Treatment in Kasaragod',
+    eyebrow: 'Hair treatments',
+    subtitle:
+      'A professional keratin conversation for guests seeking softer, more manageable hair — assessed in person at ALARA.',
+    image: images.editorial.hair,
+    primaryWhatsApp:
+      'Hi ALARA, I would like to enquire about keratin treatment in Kasaragod.',
+    ctaLabel: 'ENQUIRE ABOUT KERATIN',
+    serviceSlug: 'hair-treatments',
+    relatedArticleSlugs: [
+      'keratin-treatment-kasaragod-guide',
+      'hair-smoothening-vs-keratin-kasaragod',
+      'hair-treatments-kasaragod-guide',
+    ],
+    intro: [
+      'Keratin treatment is one of the most requested hair services when guests in Kasaragod want smoother feel and easier daily styling — especially with humidity.',
+      'At ALARA, keratin is never a default recommendation. We look at your hair history, colour, and how you style hair before suggesting keratin, smoothening, nanoplastia or spa care.',
+    ],
+    sections: [
+      {
+        heading: 'What keratin treatment is',
+        body: [
+          'Keratin is a professional salon treatment aimed at improving softness and manageability. It sits on ALARA’s hair treatment menu alongside smoothening, nanoplastia, hair Botox, permanent blow dry and hair spa.',
+          'Results and longevity vary by hair type, aftercare and previous chemical services. We do not promise identical outcomes for every guest.',
+        ],
+      },
+      {
+        heading: 'Who may consider keratin',
+        body: [
+          'Guests often explore keratin when hair feels frizzy, dry or time-consuming to style. If your main goal is a dramatic colour change or a restorative nanoplastia conversation, we may sequence services differently.',
+        ],
+      },
+      {
+        heading: 'Keratin vs smoothening vs nanoplastia',
+        body: [
+          'These treatments can overlap in “smoother hair” goals but are chosen for different hair conditions and finishes. ALARA compares options during consultation — see our dedicated smoothening and nanoplastia pages for deeper reading.',
+        ],
+      },
+      {
+        heading: 'Aftercare',
+        body: [
+          'Aftercare typically includes gentler washing habits and products suited to treated hair. Specific guidance is shared when you book, based on the service performed.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long does keratin treatment last?',
+        answer:
+          'It varies with hair type, wash routine and aftercare. We give a realistic range for your hair during consultation rather than a one-size promise.',
+      },
+      {
+        question: 'Is keratin safe for coloured hair?',
+        answer:
+          'Often it can be discussed, with careful sequencing. Tell us your colour history when you enquire.',
+      },
+      {
+        question: 'Should I choose keratin or nanoplastia?',
+        answer:
+          'It depends on your hair and goals. WhatsApp ALARA with a photo and we will help you compare without pressure.',
+      },
+      {
+        question: 'Do you offer keratin offers in Kasaragod?',
+        answer:
+          'When promotional pricing is available, it appears on our Offers page. Enquire to confirm current availability.',
+      },
+    ],
+    related: [
+      { label: 'Hair smoothening', href: '/hair-smoothening-kasaragod' },
+      { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+      { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
+      { label: 'Current offers', href: '/offers' },
+      { label: 'Contact ALARA', href: '/contact' },
+    ],
+  },
+  {
+    id: 'smoothening',
+    path: '/hair-smoothening-kasaragod',
+    title: 'Hair Smoothening in Kasaragod | ALARA Salon',
+    description:
+      'Explore hair smoothening in Kasaragod at ALARA — what it involves, who it may suit, and how it compares with keratin. Enquire for a hair consultation on MG Road.',
+    keywords:
+      'hair smoothening Kasaragod, hair smoothing Kasaragod, smoothening treatment Kasaragod, keratin treatment Kasaragod, frizz control Kasaragod',
+    h1: 'Hair Smoothening in Kasaragod',
+    eyebrow: 'Hair treatments',
+    subtitle:
+      'Professional smoothening for guests seeking easier manageability — guided honestly for Kerala weather and your routine.',
+    image: images.editorial.hair,
+    primaryWhatsApp:
+      'Hi ALARA, I would like to enquire about hair smoothening in Kasaragod.',
+    ctaLabel: 'ENQUIRE ABOUT SMOOTHENING',
+    serviceSlug: 'hair-treatments',
+    relatedArticleSlugs: [
+      'hair-smoothening-vs-keratin-kasaragod',
+      'hair-treatments-kasaragod-guide',
+      'keratin-treatment-kasaragod-guide',
+    ],
+    intro: [
+      'Hair smoothening is a frequent search for guests dealing with frizz and styling time in Kasaragod’s climate. ALARA offers smoothening as part of a broader hair treatment menu — chosen only when it fits your hair.',
+    ],
+    sections: [
+      {
+        heading: 'What hair smoothening involves',
+        body: [
+          'Smoothening is a professional salon service aimed at improving softness and day-to-day manageability. Suitability depends on hair condition and history.',
+          'We explain the process and aftercare before you book, and we avoid exaggerated “permanent straight” claims.',
+        ],
+      },
+      {
+        heading: 'Smoothening vs keratin',
+        body: [
+          'Both can support smoother, more manageable hair. The better fit depends on your hair and the finish you want. Read our comparison article or ask during consultation.',
+        ],
+      },
+      {
+        heading: 'Pairing with cut or colour',
+        body: [
+          'A cut can change how a treatment wears. Colour and smoothening may need sequencing. Share your full plan when you enquire.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is hair smoothening the same as keratin?',
+        answer:
+          'No. They can serve similar goals but are selected differently. ALARA helps you compare for your hair.',
+      },
+      {
+        question: 'Will smoothening make my hair bone-straight forever?',
+        answer:
+          'We do not promise permanent straight hair for every guest. Finish and longevity vary — we discuss realistic expectations in person.',
+      },
+      {
+        question: 'Can I smoothen hair before a wedding?',
+        answer:
+          'Often yes, with timing guidance. Tell us your wedding date so we can plan treatment and bridal prep thoughtfully.',
+      },
+    ],
+    related: [
+      { label: 'Keratin treatment', href: '/keratin-treatment-kasaragod' },
+      { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+      { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
+      { label: 'Bridal makeup', href: '/bridal-makeup-kasaragod' },
       { label: 'Contact ALARA', href: '/contact' },
     ],
   },

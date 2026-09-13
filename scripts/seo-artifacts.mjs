@@ -182,6 +182,26 @@ function staticRoutes() {
       h1: 'Facial & Skincare in Kasaragod',
     },
     {
+      path: '/keratin-treatment-kasaragod',
+      title: 'Keratin Treatment in Kasaragod | ALARA Salon',
+      description:
+        'Considering keratin treatment in Kasaragod? ALARA helps you understand suitability, aftercare and how keratin compares with smoothening or nanoplastia. Enquire on MG Road.',
+      image: '/images/services/hair-treatments.jpg',
+      priority: '0.95',
+      changefreq: 'weekly',
+      h1: 'Keratin Treatment in Kasaragod',
+    },
+    {
+      path: '/hair-smoothening-kasaragod',
+      title: 'Hair Smoothening in Kasaragod | ALARA Salon',
+      description:
+        'Explore hair smoothening in Kasaragod at ALARA — what it involves, who it may suit, and how it compares with keratin. Enquire for a hair consultation on MG Road.',
+      image: '/images/services/hair-treatments.jpg',
+      priority: '0.95',
+      changefreq: 'weekly',
+      h1: 'Hair Smoothening in Kasaragod',
+    },
+    {
       path: '/offers',
       title: 'Salon Offers in Kasaragod | Keratin, Hair & Skin | ALARA',
       description:
@@ -553,11 +573,12 @@ export function generateSeoArtifacts({ distDir, origin, customDomain }) {
     makeRedirect('/services/bridal-makeup')
   }
 
+  const lastmod = new Date().toISOString().slice(0, 10)
   const urls = sitemapRoutes
     .filter((r) => r.path !== '/bridal' && r.path !== '/services/bridal-makeup')
     .map((route) => {
       const loc = route.path === '/' ? `${site}/` : `${site}${route.path}`
-      return `  <url><loc>${loc}</loc><changefreq>${route.changefreq}</changefreq><priority>${route.priority}</priority></url>`
+      return `  <url><loc>${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${route.changefreq}</changefreq><priority>${route.priority}</priority></url>`
     })
     .join('\n')
 

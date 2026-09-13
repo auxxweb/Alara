@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { FloralCorner } from '@/components/brand/FloralCorner'
 import { PageHero } from '@/components/hero/PageHero'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { SEO, StructuredData } from '@/components/seo/SEO'
 import {
   breadcrumbSchema,
@@ -15,6 +16,7 @@ import {
   getLandingById,
   type CommercialLanding,
 } from '@/data/commercialLandings'
+import { getPostBySlug } from '@/data/blog'
 import { getServiceBySlug } from '@/data/services'
 import { contact } from '@/data/contact'
 import { createWhatsAppLink } from '@/utils/whatsapp'
@@ -31,6 +33,19 @@ export default function CommercialLandingPage({ landingId }: Props) {
   const service = landing.serviceSlug
     ? getServiceBySlug(landing.serviceSlug)
     : undefined
+
+  const relatedPosts = (landing.relatedArticleSlugs || [])
+    .map((slug) => getPostBySlug(slug))
+    .filter((p) => p != null)
+
+  const serviceName =
+    landing.id === 'keratin'
+      ? 'Keratin Treatment'
+      : landing.id === 'smoothening'
+        ? 'Hair Smoothening'
+        : landing.id === 'nanoplastia'
+          ? 'Nanoplastia Hair Treatment'
+          : service?.name || landing.h1
 
   const schema: Record<string, unknown>[] = [
     breadcrumbSchema([
@@ -49,7 +64,7 @@ export default function CommercialLandingPage({ landingId }: Props) {
   if (service) {
     schema.push(
       serviceSchema({
-        name: service.name,
+        name: serviceName,
         description: landing.description,
         slug: service.slug,
         urlPath: landing.path,
@@ -69,6 +84,14 @@ export default function CommercialLandingPage({ landingId }: Props) {
       />
       <StructuredData data={schema} />
 
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: landing.h1 },
+        ]}
+      />
+
       <PageHero
         eyebrow={landing.eyebrow}
         title={landing.h1}
@@ -76,10 +99,15 @@ export default function CommercialLandingPage({ landingId }: Props) {
         backgroundImage={landing.image}
       />
 
-      <CtaBar landing={landing} onEnquire={() => openEnquiry({
-        service: landing.h1,
-        message: landing.primaryWhatsApp,
-      })} />
+      <CtaBar
+        landing={landing}
+        onEnquire={() =>
+          openEnquiry({
+            service: landing.h1,
+            message: landing.primaryWhatsApp,
+          })
+        }
+      />
 
       <section className="section-pad bg-ivory py-16 md:py-24">
         <div className="mx-auto max-w-3xl space-y-6">
@@ -151,7 +179,31 @@ export default function CommercialLandingPage({ landingId }: Props) {
         </div>
       </section>
 
-      <section className="section-pad bg-cream py-16 md:py-24">
+      {relatedPosts.length > 0 ? (
+        <section className="section-pad bg-cream py-16 md:py-24">
+          <div className="mx-auto max-w-3xl">
+            <SectionHeading
+              eyebrow="Guides"
+              title="Helpful reading before you book"
+            />
+            <ul className="mt-8 space-y-4">
+              {relatedPosts.map((post) => (
+                <li key={post.slug}>
+                  <Link
+                    to={`/blog/${post.slug}`}
+                    className="font-serif text-2xl text-burgundy-deep hover:text-burgundy"
+                  >
+                    {post.title} →
+                  </Link>
+                  <p className="mt-1 text-sm text-ink/60">{post.excerpt}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="section-pad bg-ivory py-16 md:py-24">
         <div className="mx-auto max-w-3xl">
           <SectionHeading eyebrow="Explore" title="Related at ALARA" />
           <ul className="mt-8 space-y-3">

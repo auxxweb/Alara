@@ -56,6 +56,14 @@ createRoot(document.getElementById('root')!).render(
             path="facial-skincare-kasaragod"
             element={<CommercialLandingPage landingId="facial-skincare" />}
           />
+          <Route
+            path="keratin-treatment-kasaragod"
+            element={<CommercialLandingPage landingId="keratin" />}
+          />
+          <Route
+            path="hair-smoothening-kasaragod"
+            element={<CommercialLandingPage landingId="smoothening" />}
+          />
           {/* Legacy bridal paths → primary SEO URL */}
           <Route
             path="services/bridal-makeup"

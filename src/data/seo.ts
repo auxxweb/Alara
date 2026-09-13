@@ -46,11 +46,19 @@ export const pageSeo = {
     keywords: `${salonKw}, bridal makeup Kasaragod, bridal makeup artist Kasaragod, wedding makeup Kasaragod`,
     image: images.pageHeroes.bridal,
   },
+  beforeAfter: {
+    path: '/before-after',
+    title: 'Hair & Beauty Before and After | ALARA Kasaragod',
+    description:
+      'See hair and beauty transformations at ALARA Salon in Kasaragod. Results vary — enquire about hair treatments, colour or bridal makeup on MG Road.',
+    keywords: `${salonKw}, hair transformation Kasaragod, before after salon Kerala, keratin before after Kasaragod`,
+    image: images.pageHeroes.beforeAfter,
+  },
   offers: {
     path: '/offers',
-    title: 'Salon Offers in Kasaragod | Keratin, Hair & Skin | ALARA',
+    title: 'Keratin & Salon Offers in Kasaragod | ALARA Salon',
     description:
-      'Exclusive ALARA offers in Kasaragod — keratin, smoothening, hair spa, facials, waxing and more. Enquire to reserve your promotional slot on MG Road.',
+      'Current salon offers in Kasaragod at ALARA — keratin, smoothening, hair spa, facials and more when available. WhatsApp to check a promotional slot on MG Road.',
     keywords: `${salonKw}, keratin offer Kasaragod, hair spa offer, beauty parlour offers Kerala`,
     image: images.pageHeroes.offers,
   },
@@ -61,14 +69,6 @@ export const pageSeo = {
       'Why guests choose ALARA as the best beauty parlour in Kasaragod — personalised care, professional artists and a calm premium salon on MG Road since 2017.',
     keywords: `${salonKw}, why ALARA, premium salon Kasaragod, trusted beauty parlour`,
     image: images.pageHeroes.whyChooseUs,
-  },
-  beforeAfter: {
-    path: '/before-after',
-    title: 'Before & After Transformations | ALARA Kasaragod Salon',
-    description:
-      'See hair, colour, makeup and skin transformations at ALARA Beauty Parlour, Kasaragod. Start your before-and-after journey on MG Road.',
-    keywords: `${salonKw}, hair transformation Kasaragod, salon before after Kerala`,
-    image: images.pageHeroes.beforeAfter,
   },
   gallery: {
     path: '/gallery',

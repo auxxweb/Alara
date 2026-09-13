@@ -26,7 +26,10 @@ export function initAnalytics() {
       window.dataLayer?.push(args)
     }
     window.gtag('js', new Date())
-    window.gtag('config', gaId, { anonymize_ip: true })
+    window.gtag('config', gaId, {
+      anonymize_ip: true,
+      send_page_view: false,
+    })
   }
 
   const pixelId = import.meta.env.VITE_META_PIXEL_ID?.trim()
@@ -52,6 +55,42 @@ export function initAnalytics() {
     script.src = 'https://connect.facebook.net/en_US/fbevents.js'
     document.head.appendChild(script)
     window.fbq('init', pixelId)
+  }
+}
+
+function withPageContext(payload: TrackPayload): TrackPayload {
+  if (typeof window === 'undefined') return payload
+  return {
+    page_path: window.location.pathname,
+    page_location: window.location.href,
+    page_title: document.title,
+    ...payload,
+  }
+}
+
+/** SPA route change — call from router when path changes. */
+export function trackPageView(path?: string) {
+  if (typeof window === 'undefined') return
+  const page_path = path || window.location.pathname
+  const payload = withPageContext({ page_path })
+
+  window.dispatchEvent(
+    new CustomEvent('alara:track', {
+      detail: { eventName: 'page_view', ...payload, timestamp: Date.now() },
+    }),
+  )
+
+  const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim()
+  if (gaId && typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path,
+      page_location: window.location.href,
+      page_title: document.title,
+    })
+  }
+
+  const pixelId = import.meta.env.VITE_META_PIXEL_ID?.trim()
+  if (pixelId && typeof window.fbq === 'function') {
     window.fbq('track', 'PageView')
   }
 }
@@ -59,7 +98,8 @@ export function initAnalytics() {
 export function trackEvent(eventName: string, payload: TrackPayload = {}) {
   if (typeof window === 'undefined') return
 
-  const detail = { eventName, ...payload, timestamp: Date.now() }
+  const enriched = withPageContext(payload)
+  const detail = { eventName, ...enriched, timestamp: Date.now() }
   window.dispatchEvent(new CustomEvent('alara:track', { detail }))
 
   if (import.meta.env.DEV) {
@@ -68,11 +108,11 @@ export function trackEvent(eventName: string, payload: TrackPayload = {}) {
 
   const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID
   if (gaId && typeof window.gtag === 'function') {
-    window.gtag('event', eventName, payload)
+    window.gtag('event', eventName, enriched)
   }
 
   const pixelId = import.meta.env.VITE_META_PIXEL_ID
   if (pixelId && typeof window.fbq === 'function') {
-    window.fbq('trackCustom', eventName, payload)
+    window.fbq('trackCustom', eventName, enriched)
   }
 }

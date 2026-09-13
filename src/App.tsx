@@ -9,12 +9,13 @@ import { EnquiryModal } from '@/components/enquiry/EnquiryModal'
 import { PromoPopup } from '@/components/enquiry/PromoPopup'
 import { EnquiryProvider } from '@/context/EnquiryContext'
 import { useLenis } from '@/hooks/useLenis'
-import { initAnalytics } from '@/utils/analytics'
+import { initAnalytics, trackPageView } from '@/utils/analytics'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo(0, 0)
+    trackPageView(pathname)
   }, [pathname])
   return null
 }

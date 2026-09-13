@@ -26,6 +26,226 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'keratin-treatment-kasaragod-guide',
+    title: 'Keratin Treatment in Kasaragod: What to Know Before You Book',
+    excerpt:
+      'A calm guide to keratin treatment in Kasaragod — suitability, aftercare and how ALARA helps you decide.',
+    category: 'Hair',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/hair-treatments.jpg',
+    seoTitle: 'Keratin Treatment in Kasaragod Guide | ALARA Salon',
+    seoDescription:
+      'Learn what keratin treatment involves, who may consider it, and questions to ask. Enquire with ALARA in Kasaragod.',
+    relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Keratin treatment in Kasaragod', href: '/keratin-treatment-kasaragod' },
+      { label: 'Hair smoothening', href: '/hair-smoothening-kasaragod' },
+      { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
+    ],
+    body: [
+      'Keratin treatment is often searched by guests who want softer, more manageable hair in Kasaragod’s humidity — without guessing from social media alone.',
+    ],
+    sections: [
+      {
+        heading: 'What keratin treatment is',
+        paragraphs: [
+          'Keratin is a professional salon treatment on ALARA’s hair menu. It is discussed after looking at your hair’s condition, colour history and daily routine.',
+        ],
+      },
+      {
+        heading: 'Questions to ask before you book',
+        paragraphs: [],
+        bullets: [
+          'Is keratin suitable for my hair right now?',
+          'How should I prepare before the appointment?',
+          'What aftercare will I need?',
+          'How does keratin compare with smoothening or nanoplastia for my goal?',
+        ],
+      },
+      {
+        heading: 'Aftercare expectations',
+        paragraphs: [
+          'Aftercare usually means gentler washing and products suited to treated hair. Longevity varies — ALARA prefers honest ranges over fixed promises.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is keratin the same as nanoplastia?',
+        a: 'No. Both can support manageability, but they are chosen differently. Ask ALARA to compare for your hair.',
+      },
+    ],
+    cta: {
+      heading: 'Curious about keratin?',
+      body: 'Read ALARA’s keratin page or WhatsApp a photo of your hair to discuss suitability.',
+    },
+  },
+  {
+    slug: 'hair-smoothening-vs-keratin-kasaragod',
+    title: 'Hair Smoothening vs Keratin in Kasaragod: How to Choose',
+    excerpt:
+      'A clear comparison of hair smoothening and keratin for guests in Kasaragod — goals, finish and consultation tips.',
+    category: 'Hair Care',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/hair-treatments.jpg',
+    seoTitle: 'Hair Smoothening vs Keratin in Kasaragod | ALARA',
+    seoDescription:
+      'Compare hair smoothening and keratin treatment in Kasaragod. Learn how ALARA helps you choose based on your hair and routine.',
+    relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Hair smoothening', href: '/hair-smoothening-kasaragod' },
+      { label: 'Keratin treatment', href: '/keratin-treatment-kasaragod' },
+      { label: 'Nanoplastia', href: '/nanoplastia-kasaragod' },
+    ],
+    body: [
+      'Smoothening and keratin are two of the most compared hair treatments in Kasaragod. The better choice depends on your hair — not the trend of the week.',
+    ],
+    sections: [
+      {
+        heading: 'Start with your goal',
+        paragraphs: [
+          'Are you aiming for easier daily styling, softer feel, or a conversation about restorative options like nanoplastia? Name the goal first, then choose the service.',
+        ],
+      },
+      {
+        heading: 'What ALARA considers',
+        paragraphs: [
+          'Hair history, colour, breakage, wash frequency and humidity habits all matter. Bring photos of finishes you like and dislike.',
+        ],
+      },
+      {
+        heading: 'When nanoplastia enters the conversation',
+        paragraphs: [
+          'If hair needs a more restorative discussion, nanoplastia may be compared alongside smoothening and keratin. See our nanoplastia guide for details.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Can I decide from photos alone?',
+        a: 'Photos help, but suitability should be confirmed in consultation. WhatsApp ALARA to start the conversation.',
+      },
+    ],
+    cta: {
+      heading: 'Still unsure which treatment fits?',
+      body: 'Message ALARA with your goal and a hair photo — we will help you compare smoothening, keratin and related options.',
+    },
+  },
+  {
+    slug: 'hair-colour-preparation-kasaragod',
+    title: 'How to Prepare for Hair Colouring in Kasaragod',
+    excerpt:
+      'Practical prep tips before hair colour, highlights or a colour refresh at a Kasaragod salon — plus when to sequence treatments.',
+    category: 'Hair',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/hair-colour.jpg',
+    seoTitle: 'Prepare for Hair Colouring in Kasaragod | ALARA Salon',
+    seoDescription:
+      'Get ready for hair colour or highlights in Kasaragod. Learn what to share with your salon and how ALARA sequences colour with treatments.',
+    relatedServiceSlugs: ['haircut-hair-colour'],
+    relatedLandings: [
+      { label: 'Hair salon in Kasaragod', href: '/hair-salon-kasaragod' },
+      { label: 'Hair treatments', href: '/hair-treatments-kasaragod' },
+      { label: 'Contact ALARA', href: '/contact' },
+    ],
+    body: [
+      'Hair colouring in Kasaragod works best when your salon understands your history, maintenance comfort and the finish you want in natural light — not only indoors.',
+    ],
+    sections: [
+      {
+        heading: 'What to share before colouring',
+        paragraphs: [],
+        bullets: [
+          'Previous colour or highlights',
+          'Any recent treatments (keratin, smoothening, nanoplastia)',
+          'How often you wash and heat-style',
+          'Reference photos of colour depth and placement',
+        ],
+      },
+      {
+        heading: 'Sequencing colour and treatments',
+        paragraphs: [
+          'Colour and smoothing treatments may need thoughtful order and timing. Tell ALARA your full plan so we do not stack services blindly on one day.',
+        ],
+      },
+      {
+        heading: 'Aftercare basics',
+        paragraphs: [
+          'Expect guidance on washing cadence and colour-care habits. Exact product advice depends on the service performed.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do you offer highlights and global colour?',
+        a: 'Yes — highlights, global colour and colour refresh are part of ALARA’s haircut and colour menu.',
+      },
+    ],
+    cta: {
+      heading: 'Ready for a colour consultation?',
+      body: 'Explore ALARA’s hair salon services in Kasaragod or WhatsApp us with your reference photos.',
+    },
+  },
+  {
+    slug: 'engagement-party-makeup-kasaragod',
+    title: 'Engagement & Occasion Makeup in Kasaragod: How to Plan Your Look',
+    excerpt:
+      'Planning engagement or reception makeup in Kasaragod? Learn what to prepare, how it differs from bridal ceremony looks, and how to enquire at ALARA.',
+    category: 'Makeup',
+    date: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: 'ALARA Team',
+    image: '/images/services/bridal-makeup.jpg',
+    seoTitle: 'Engagement & Occasion Makeup in Kasaragod | ALARA',
+    seoDescription:
+      'Plan engagement or reception makeup in Kasaragod with ALARA — consultation tips, timing and how occasion looks differ from ceremony bridal makeup.',
+    relatedServiceSlugs: ['bridal-makeup'],
+    relatedLandings: [
+      { label: 'Bridal makeup in Kasaragod', href: '/bridal-makeup-kasaragod' },
+      { label: 'Facial & skincare', href: '/facial-skincare-kasaragod' },
+      { label: 'Contact ALARA', href: '/contact' },
+    ],
+    body: [
+      'Engagement and reception looks often need a different energy than ceremony bridal makeup — sometimes softer, sometimes more celebratory — while still photographing well.',
+    ],
+    sections: [
+      {
+        heading: 'What ALARA offers for occasion makeup',
+        paragraphs: [
+          'ALARA’s bridal menu includes engagement and reception makeup alongside ceremony looks, HD and celebrity-inspired finishes discussed in consultation. We do not invent separate “party packages” online — we plan the look with you.',
+        ],
+      },
+      {
+        heading: 'How to prepare',
+        paragraphs: [
+          'Share outfit colour, jewellery scale, event timing and photos of finishes you love. Clean, gently cared-for skin helps the makeup sit better.',
+        ],
+      },
+      {
+        heading: 'Booking tip',
+        paragraphs: [
+          'If you need both engagement and wedding-day makeup, tell us both dates early so availability can be checked together.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Is engagement makeup the same as bridal makeup?',
+        a: 'It is related, but the finish and timing can differ. Describe your event and we will plan accordingly.',
+      },
+    ],
+    cta: {
+      heading: 'Planning engagement or reception makeup?',
+      body: 'Explore bridal makeup at ALARA in Kasaragod and WhatsApp your event date to check availability.',
+    },
+  },
+  {
     slug: 'how-to-choose-best-bridal-makeup-artist-kasaragod',
     title: 'How to Choose the Best Bridal Makeup Artist in Kasaragod',
     excerpt:
@@ -494,4 +714,11 @@ export const month1ArticleSlugs = [
   'nanoplastia-kasaragod-guide',
   'hair-treatments-kasaragod-guide',
   'bridal-beauty-preparation-kasaragod',
+] as const
+
+export const month2ArticleSlugs = [
+  'keratin-treatment-kasaragod-guide',
+  'hair-smoothening-vs-keratin-kasaragod',
+  'hair-colour-preparation-kasaragod',
+  'engagement-party-makeup-kasaragod',
 ] as const

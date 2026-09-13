@@ -50,8 +50,8 @@ export default function Offers() {
 
       <PageHero
         eyebrow="This season"
-        title="Exclusive offers, reserved for those who enquire."
-        subtitle="Promotional packages from ALARA. Availability is limited — WhatsApp us to check a slot before you visit."
+        title="Keratin & salon offers in Kasaragod"
+        subtitle="Promotional packages from ALARA when available — keratin, smoothening, hair spa, facials and more. WhatsApp to confirm a slot on MG Road."
         backgroundImage={images.pageHeroes.offers}
       />
       <section className="section-pad bg-ivory py-8">
@@ -64,6 +64,12 @@ export default function Offers() {
             aria-label="WhatsApp ALARA about current offers"
           >
             WHATSAPP US
+          </ButtonLink>
+          <ButtonLink to="/keratin-treatment-kasaragod" variant="secondary">
+            KERATIN INFO
+          </ButtonLink>
+          <ButtonLink to="/hair-smoothening-kasaragod" variant="secondary">
+            SMOOTHENING INFO
           </ButtonLink>
         </div>
       </section>
