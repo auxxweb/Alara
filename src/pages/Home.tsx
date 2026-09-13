@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight } from 'lucide-react'
 import { SEO, StructuredData } from '@/components/seo/SEO'
 import { pageSeo } from '@/data/seo'
-import { localBusinessSchema } from '@/components/seo/schema'
+import { localBusinessSchema, websiteSchema } from '@/components/seo/schema'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { FloralCorner } from '@/components/brand/FloralCorner'
@@ -51,7 +51,7 @@ export default function Home() {
         path={pageSeo.home.path}
         image={pageSeo.home.image}
       />
-      <StructuredData data={localBusinessSchema} />
+      <StructuredData data={[localBusinessSchema, websiteSchema()]} />
 
       <LuxuryHero onBook={() => openEnquiry()} />
       <BrandIntro />

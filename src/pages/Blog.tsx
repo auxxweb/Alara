@@ -68,8 +68,11 @@ export default function Blog() {
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={post.image}
-                    alt=""
+                    alt={post.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    width={800}
+                    height={500}
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">

@@ -9,6 +9,7 @@ import { EnquiryModal } from '@/components/enquiry/EnquiryModal'
 import { PromoPopup } from '@/components/enquiry/PromoPopup'
 import { EnquiryProvider } from '@/context/EnquiryContext'
 import { useLenis } from '@/hooks/useLenis'
+import { initAnalytics } from '@/utils/analytics'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -18,11 +19,19 @@ function ScrollToTop() {
   return null
 }
 
+function AnalyticsBootstrap() {
+  useEffect(() => {
+    initAnalytics()
+  }, [])
+  return null
+}
+
 function AppShell() {
   useLenis()
 
   return (
     <>
+      <AnalyticsBootstrap />
       <PageLoader />
       <ScrollProgress />
       <ScrollToTop />

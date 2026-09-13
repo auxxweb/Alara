@@ -3,7 +3,6 @@
   <url><loc>https://alarasalon.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://alarasalon.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alarasalon.com/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://alarasalon.com/bridal</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://alarasalon.com/offers</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://alarasalon.com/why-choose-us</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://alarasalon.com/before-after</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -17,4 +16,19 @@
   <url><loc>https://alarasalon.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://alarasalon.com/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://alarasalon.com/cancellation-policy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://alarasalon.com/services/bridal-makeup</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/hair-treatments</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/haircut-hair-colour</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/facial-treatments</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/nails</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/waxing</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/manicure-pedicure</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/skin-treatments</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/services/microblading-piercing</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alarasalon.com/blog/best-hair-treatments-kasaragod</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/blog/choose-right-hair-treatment</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/blog/bridal-makeup-preparation-guide</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/blog/keratin-vs-hair-smoothing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/blog/prepare-skin-before-wedding</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alarasalon.com/blog/facial-treatments-skin-types</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

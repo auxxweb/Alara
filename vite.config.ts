@@ -2,8 +2,10 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
+// @ts-expect-error plain JS SEO build helper (no .d.ts)
+import { generateSeoArtifacts } from './scripts/seo-artifacts.mjs'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
@@ -17,82 +19,22 @@ function siteOriginPlugin(siteUrl: string): Plugin {
   }
 }
 
-/** Ensure GitHub Pages SPA routing + correct absolute URLs in public SEO files. */
-function githubPagesPlugin(siteUrl: string, customDomain?: string): Plugin {
+/** GitHub Pages SPA: CNAME, robots, full sitemap, per-route HTML shells (HTTP 200). */
+function githubPagesSeoPlugin(siteUrl: string, customDomain?: string): Plugin {
   const origin = siteUrl.replace(/\/$/, '') || 'https://alarasalon.com'
 
   return {
-    name: 'github-pages-spa',
+    name: 'github-pages-seo',
     closeBundle() {
       const dist = path.resolve(rootDir, 'dist')
       if (!fs.existsSync(dist)) return
-
-      fs.writeFileSync(path.join(dist, '.nojekyll'), '')
-
-      if (customDomain) {
-        fs.writeFileSync(path.join(dist, 'CNAME'), `${customDomain}\n`)
-      }
-
-      const index = path.join(dist, 'index.html')
-      if (fs.existsSync(index)) {
-        fs.copyFileSync(index, path.join(dist, '404.html'))
-      }
-
-      const robotsPath = path.join(dist, 'robots.txt')
-      if (fs.existsSync(robotsPath)) {
-        fs.writeFileSync(
-          robotsPath,
-          `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`,
-        )
-      }
-
-      const routes = [
-        '/',
-        '/about',
-        '/services',
-        '/bridal',
-        '/offers',
-        '/why-choose-us',
-        '/before-after',
-        '/gallery',
-        '/testimonials',
-        '/team',
-        '/careers',
-        '/blog',
-        '/faq',
-        '/contact',
-        '/privacy-policy',
-        '/terms',
-        '/cancellation-policy',
-      ]
-      const urls = routes
-        .map((route) => {
-          const loc = route === '/' ? `${origin}/` : `${origin}${route}`
-          const priority =
-            route === '/'
-              ? '1.0'
-              : ['/services', '/bridal', '/offers'].includes(route)
-                ? '0.9'
-                : ['/about', '/contact'].includes(route)
-                  ? '0.8'
-                  : route.includes('policy') || route === '/terms'
-                    ? '0.3'
-                    : '0.7'
-          const changefreq =
-            route === '/' ||
-            ['/services', '/bridal', '/offers', '/gallery', '/blog'].includes(
-              route,
-            )
-              ? 'weekly'
-              : route.includes('policy') || route === '/terms'
-                ? 'yearly'
-                : 'monthly'
-          return `  <url><loc>${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
-        })
-        .join('\n')
-      fs.writeFileSync(
-        path.join(dist, 'sitemap.xml'),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      const result = generateSeoArtifacts({
+        distDir: dist,
+        origin,
+        customDomain,
+      })
+      console.log(
+        `[seo] Wrote ${result.sitemapCount} sitemap URLs and prerendered route shells`,
       )
     },
   }
@@ -100,7 +42,6 @@ function githubPagesPlugin(siteUrl: string, customDomain?: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const fileEnv = loadEnv(mode, rootDir, '')
-  // Custom domain (alarasalon.com) requires absolute root base
   const base = process.env.VITE_BASE_PATH || fileEnv.VITE_BASE_PATH || '/'
   const siteUrl =
     process.env.VITE_SITE_URL ||
@@ -119,7 +60,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       siteOriginPlugin(siteUrl),
-      githubPagesPlugin(siteUrl, customDomain),
+      githubPagesSeoPlugin(siteUrl, customDomain),
     ],
     resolve: {
       alias: {

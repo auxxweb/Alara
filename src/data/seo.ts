@@ -39,7 +39,8 @@ export const pageSeo = {
     image: images.pageHeroes.services,
   },
   bridal: {
-    path: '/bridal',
+    /** Canonical bridal URL — /bridal redirects here to avoid duplicate indexing */
+    path: '/services/bridal-makeup',
     title: 'Bridal Makeup in Kasaragod | ALARA Beauty Parlour',
     description:
       'Bridal, engagement and reception makeup at ALARA — Kasaragod’s premium beauty parlour on MG Road. HD, long-wear looks composed for your day.',

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import App from './App'
 import { routerBasename } from '@/utils/base'
 import './index.css'
@@ -37,7 +37,11 @@ createRoot(document.getElementById('root')!).render(
           <Route path="services" element={<Services />} />
           <Route path="services/bridal-makeup" element={<Bridal />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
-          <Route path="bridal" element={<Bridal />} />
+          {/* Legacy path — canonical is /services/bridal-makeup */}
+          <Route
+            path="bridal"
+            element={<Navigate to="/services/bridal-makeup" replace />}
+          />
           <Route path="offers" element={<Offers />} />
           <Route path="why-choose-us" element={<WhyChooseUs />} />
           <Route path="before-after" element={<BeforeAfter />} />

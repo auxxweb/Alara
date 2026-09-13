@@ -36,6 +36,9 @@ export default function NotFound() {
             <ButtonLink to="/services" variant="ghost">
               VIEW SERVICES
             </ButtonLink>
+            <ButtonLink to="/contact" variant="ghost">
+              CONTACT
+            </ButtonLink>
             <ButtonLink
               to={createWhatsAppLink(defaultWhatsAppMessages.general)}
               external

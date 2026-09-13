@@ -2,7 +2,7 @@ import { FloralCorner } from '@/components/brand/FloralCorner'
 import { PageHero } from '@/components/hero/PageHero'
 import { SEO, StructuredData } from '@/components/seo/SEO'
 import { pageSeo } from '@/data/seo'
-import { breadcrumbSchema } from '@/components/seo/schema'
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/components/seo/schema'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { useEnquiry } from '@/context/EnquiryContext'
@@ -33,6 +33,39 @@ export default function Bridal() {
   const { openEnquiry } = useEnquiry()
   const bridal = getServiceBySlug('bridal-makeup')
 
+  const schema = [
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: 'Bridal Makeup', path: '/services/bridal-makeup' },
+    ]),
+    ...(bridal
+      ? [
+          serviceSchema({
+            name: bridal.name,
+            description: bridal.description,
+            slug: bridal.slug,
+            image: bridal.image,
+          }),
+          faqSchema([
+            {
+              question: 'Who is bridal makeup for?',
+              answer: bridal.whoFor,
+            },
+            {
+              question: 'What bridal makeup options can I enquire about?',
+              answer: `This category includes ${bridal.services.join(', ')}. We confirm the right look during consultation.`,
+            },
+            {
+              question: 'How do I book bridal makeup at ALARA?',
+              answer:
+                'WhatsApp ALARA with your wedding date and preferred look, or send an enquiry from the website. We confirm appointments personally.',
+            },
+          ]),
+        ]
+      : []),
+  ]
+
   return (
     <>
       <SEO
@@ -42,17 +75,12 @@ export default function Bridal() {
         path={pageSeo.bridal.path}
         image={pageSeo.bridal.image}
       />
-      <StructuredData
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Bridal Makeup', path: '/bridal' },
-        ])}
-      />
+      <StructuredData data={schema} />
 
       <PageHero
         eyebrow="Bridal at ALARA"
-        title="YOUR DAY. YOUR BEAUTY. YOUR ALARA."
-        subtitle="Look stunning on your special day with professional bridal makeup — HD, celebrity-inspired and engagement looks, tailored with a calm, premium hand."
+        title="Bridal Makeup in Kasaragod"
+        subtitle="Your day. Your beauty. Your ALARA — HD, celebrity-inspired and engagement looks, composed with a calm, premium hand on MG Road."
         backgroundImage={images.pageHeroes.bridal}
       />
       <section className="section-pad bg-ivory py-8">
@@ -165,8 +193,8 @@ export default function Bridal() {
               >
                 WHATSAPP BRIDAL
               </ButtonLink>
-              <ButtonLink to="/services/bridal-makeup" variant="secondary">
-                BRIDAL SERVICE DETAILS
+              <ButtonLink to="/contact" variant="secondary">
+                VISIT / CONTACT
               </ButtonLink>
             </div>
           </div>

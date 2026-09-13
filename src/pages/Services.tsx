@@ -61,8 +61,11 @@ export default function Services() {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={service.image}
-                    alt=""
+                    alt={`${service.name} services at ALARA Salon, Kasaragod`}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    width={800}
+                    height={600}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-burgundy-deep/70 to-transparent" />
                   <span className="absolute bottom-4 left-4 font-serif text-sm text-champagne">
@@ -100,11 +103,14 @@ export default function Services() {
               >
                 <img
                   src={item.image}
-                  alt=""
+                  alt={`${item.title} at ALARA Beauty Parlour, Kasaragod`}
                   className={[
                     'aspect-[16/10] w-full object-cover md:aspect-[16/9]',
                     item.imagePosition === 'top' ? 'object-top' : 'object-center',
                   ].join(' ')}
+                  loading="lazy"
+                  width={1200}
+                  height={675}
                 />
                 <div className="absolute inset-0 bg-burgundy-deep/55" />
                 <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-8">

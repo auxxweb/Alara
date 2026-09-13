@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { FloralCorner } from '@/components/brand/FloralCorner'
 import { PageHero } from '@/components/hero/PageHero'
 import { SEO, StructuredData } from '@/components/seo/SEO'
-import { breadcrumbSchema } from '@/components/seo/schema'
+import { breadcrumbSchema, faqSchema, serviceSchema } from '@/components/seo/schema'
 import { Accordion } from '@/components/ui/Accordion'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -48,11 +48,25 @@ export default function ServiceDetail() {
         image={service.image}
       />
       <StructuredData
-        data={breadcrumbSchema([
-          { name: 'Home', path: '/' },
-          { name: 'Services', path: '/services' },
-          { name: service.name, path: `/services/${service.slug}` },
-        ])}
+        data={[
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Services', path: '/services' },
+            { name: service.name, path: `/services/${service.slug}` },
+          ]),
+          serviceSchema({
+            name: service.name,
+            description: service.description,
+            slug: service.slug,
+            image: service.image,
+          }),
+          faqSchema(
+            faqItems.map((item) => ({
+              question: item.question,
+              answer: item.answer,
+            })),
+          ),
+        ]}
       />
 
       <PageHero
@@ -164,8 +178,11 @@ export default function ServiceDetail() {
               >
                 <img
                   src={item.image}
-                  alt=""
+                  alt={`${item.name} at ALARA Beauty Parlour, Kasaragod`}
                   className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  width={640}
+                  height={400}
                 />
                 <div className="p-5">
                   <p className="text-[11px] uppercase tracking-[0.16em] text-burgundy/60">

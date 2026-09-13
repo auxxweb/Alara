@@ -56,8 +56,11 @@ export function Accordion({ items, className = '' }: Props) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!open}
-              className="pb-5 pr-8"
+              className={
+                open
+                  ? 'pb-5 pr-8'
+                  : 'pointer-events-none h-0 overflow-hidden opacity-0'
+              }
             >
               <p className="text-sm leading-relaxed text-ink/70 md:text-base">
                 {item.answer}

@@ -139,7 +139,9 @@ export function articleSchema(post: {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    image: post.image,
+    image: post.image.startsWith('http')
+      ? post.image
+      : `${SITE_URL}${post.image.startsWith('/') ? '' : '/'}${post.image}`,
     author: {
       '@type': 'Organization',
       name: contact.businessName,
@@ -153,5 +155,63 @@ export function articleSchema(post: {
       },
     },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+  }
+}
+
+/** Service offering tied to ALARA BeautySalon — no invented prices/ratings. */
+export function serviceSchema(service: {
+  name: string
+  description: string
+  slug: string
+  image?: string
+}) {
+  const image = service.image
+    ? service.image.startsWith('http')
+      ? service.image
+      : `${SITE_URL}${service.image.startsWith('/') ? '' : '/'}${service.image}`
+    : undefined
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: `${SITE_URL}/services/${service.slug}`,
+    ...(image ? { image } : {}),
+    provider: {
+      '@type': 'BeautySalon',
+      name: contact.businessName,
+      url: SITE_URL,
+      telephone: contact.phoneTel,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: `${contact.address.line1}, ${contact.address.line2}, ${contact.address.line3}`,
+        addressLocality: 'Kasaragod',
+        addressRegion: 'Kerala',
+        postalCode: '671121',
+        addressCountry: 'IN',
+      },
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'Kasaragod',
+    },
+  }
+}
+
+export function websiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: contact.businessName,
+    alternateName: contact.shortName,
+    url: SITE_URL,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@type': 'Organization',
+      name: contact.businessName,
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/brand/alara-logo-full.png`,
+    },
   }
 }
