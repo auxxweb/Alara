@@ -68,7 +68,7 @@ export default function Blog() {
                 <div className="aspect-[16/10] overflow-hidden">
                   <img
                     src={post.image}
-                    alt={post.title}
+                    alt={post.imageAlt || post.title}
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     loading="lazy"
                     width={800}
@@ -86,7 +86,7 @@ export default function Blog() {
                     {post.excerpt}
                   </p>
                   <p className="mt-5 text-[11px] uppercase tracking-[0.16em] text-burgundy">
-                    Read →
+                    Read more →
                   </p>
                 </div>
               </Link>

@@ -5,6 +5,8 @@ type Props = {
   title: string
   subtitle?: string
   backgroundImage?: string
+  /** Set when the image is content (e.g. a featured photo), not decoration */
+  backgroundAlt?: string
   className?: string
 }
 
@@ -13,6 +15,7 @@ export function PageHero({
   title,
   subtitle,
   backgroundImage = images.salon.brandedWall,
+  backgroundAlt = '',
   className = '',
 }: Props) {
   return (
@@ -24,9 +27,9 @@ export function PageHero({
     >
       <img
         src={backgroundImage}
-        alt=""
+        alt={backgroundAlt}
         className="absolute inset-0 h-full w-full object-cover"
-        aria-hidden
+        aria-hidden={backgroundAlt ? undefined : true}
       />
       {/* Darker scrim so title + description stay readable over bright photos */}
       <div

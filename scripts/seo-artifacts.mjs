@@ -10,6 +10,11 @@ import { fileURLToPath } from 'node:url'
 
 const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 
+/** Read source with LF endings — the block markers below never match CRLF (Windows) checkouts. */
+function readSource(relPath) {
+  return fs.readFileSync(path.join(rootDir, relPath), 'utf8').replace(/\r\n/g, '\n')
+}
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -45,7 +50,7 @@ const SERVICE_OG_IMAGES = {
 }
 
 function loadServiceRoutes() {
-  const full = fs.readFileSync(path.join(rootDir, 'src/data/services.ts'), 'utf8')
+  const full = readSource('src/data/services.ts')
   const start = full.indexOf('export const services:')
   const end = full.indexOf('export const getServiceBySlug')
   const src = start >= 0 && end > start ? full.slice(start, end) : full
@@ -72,7 +77,7 @@ function loadServiceRoutes() {
 }
 
 function loadBlogRoutes() {
-  const full = fs.readFileSync(path.join(rootDir, 'src/data/blog.ts'), 'utf8')
+  const full = readSource('src/data/blog.ts')
   const start = full.indexOf('export const blogPosts:')
   const end = full.indexOf('export const getPostBySlug')
   const src = start >= 0 && end > start ? full.slice(start, end) : full

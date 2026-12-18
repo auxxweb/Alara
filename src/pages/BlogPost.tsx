@@ -5,6 +5,7 @@ import { SEO, StructuredData } from '@/components/seo/SEO'
 import { articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/schema'
 import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
+import { RichText } from '@/components/ui/RichText'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { blogPosts, getPostBySlug } from '@/data/blog'
 import { getServiceBySlug } from '@/data/services'
@@ -62,7 +63,10 @@ export default function BlogPost() {
       <SEO
         title={post.seoTitle}
         description={post.seoDescription}
-        keywords={`${post.title}, beauty tips Kasaragod, ALARA Salon, beauty parlour Kasaragod`}
+        keywords={
+          post.keywords ||
+          `${post.title}, beauty tips Kasaragod, ALARA Salon, beauty parlour Kasaragod`
+        }
         path={`/blog/${post.slug}`}
         image={post.image}
         type="article"
@@ -74,6 +78,7 @@ export default function BlogPost() {
         title={post.title}
         subtitle={post.excerpt}
         backgroundImage={post.image}
+        backgroundAlt={post.imageAlt}
       />
       <section className="section-pad bg-ivory py-8">
         <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
@@ -98,16 +103,19 @@ export default function BlogPost() {
 
       <article className="section-pad bg-ivory py-20 md:py-28">
         <div className="mx-auto max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-burgundy/50">
-            {post.author}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em] text-burgundy/50">
+            <p>{post.author}</p>
+            <Link to="/blog" className="text-burgundy hover:text-burgundy-deep">
+              ← Back to blog
+            </Link>
+          </div>
           <div className="mt-10 space-y-6">
             {post.body.map((paragraph) => (
               <p
                 key={paragraph.slice(0, 48)}
                 className="text-base leading-relaxed text-ink/80 md:text-lg"
               >
-                {paragraph}
+                <RichText text={paragraph} />
               </p>
             ))}
           </div>
@@ -117,13 +125,23 @@ export default function BlogPost() {
               <h2 className="font-serif text-3xl text-burgundy-deep md:text-4xl">
                 {section.heading}
               </h2>
+              {section.image ? (
+                <img
+                  src={section.image.src}
+                  alt={section.image.alt}
+                  className="mt-6 aspect-[16/10] w-full rounded-lg object-cover"
+                  loading="lazy"
+                  width={800}
+                  height={500}
+                />
+              ) : null}
               <div className="mt-5 space-y-4">
                 {section.paragraphs.map((p) => (
                   <p
                     key={p.slice(0, 40)}
                     className="text-base leading-relaxed text-ink/80 md:text-lg"
                   >
-                    {p}
+                    <RichText text={p} />
                   </p>
                 ))}
               </div>
@@ -133,6 +151,18 @@ export default function BlogPost() {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
+              ) : null}
+              {section.closing?.length ? (
+                <div className="mt-5 space-y-4">
+                  {section.closing.map((p) => (
+                    <p
+                      key={p.slice(0, 40)}
+                      className="text-base leading-relaxed text-ink/80 md:text-lg"
+                    >
+                      <RichText text={p} />
+                    </p>
+                  ))}
+                </div>
               ) : null}
             </section>
           ))}
