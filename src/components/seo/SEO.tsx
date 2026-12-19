@@ -34,7 +34,7 @@ export function SEO({
 }: Props) {
   const url = absoluteUrl(path || '/')
   const imageUrl = absoluteUrl(image)
-  const fullTitle = title.includes('ALARA')
+  const fullTitle = /alara/i.test(title)
     ? title
     : `${title} | ALARA Beauty Parlour`
 

@@ -6,7 +6,22 @@ const LINK = /\[([^\]]+)\]\((\/[^)\s]*|https:\/\/[^)\s]+)\)/g
 const linkClass =
   'font-medium text-burgundy underline decoration-burgundy/40 underline-offset-4 hover:decoration-burgundy'
 
-/** Renders plain text, turning [label](/path) or [label](https://…) into links. */
+function withBold(text: string) {
+  // odd parts sit between ** markers
+  return text
+    .split(/\*\*(.+?)\*\*/g)
+    .map((part, i) =>
+      i % 2 ? (
+        <strong key={i} className="font-semibold text-burgundy-deep">
+          {part}
+        </strong>
+      ) : (
+        part
+      ),
+    )
+}
+
+/** Renders plain text, turning [label](/path) or [label](https://…) into links and **text** into bold. */
 export function RichText({ text }: { text: string }) {
   // split() with two capture groups yields: text, label, href, text, label, href, ...
   const parts = text.split(LINK)
@@ -32,7 +47,7 @@ export function RichText({ text }: { text: string }) {
             </Link>
           )
         }
-        return <Fragment key={i}>{part}</Fragment>
+        return <Fragment key={i}>{withBold(part)}</Fragment>
       })}
     </>
   )

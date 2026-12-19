@@ -7,7 +7,7 @@ import { Accordion } from '@/components/ui/Accordion'
 import { ButtonLink } from '@/components/ui/Button'
 import { RichText } from '@/components/ui/RichText'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { blogPosts, getPostBySlug } from '@/data/blog'
+import { blogPosts, getPostBySlug, type BlogSection } from '@/data/blog'
 import { getServiceBySlug } from '@/data/services'
 import { contact } from '@/data/contact'
 import { createWhatsAppLink, defaultWhatsAppMessages } from '@/utils/whatsapp'
@@ -19,6 +19,106 @@ function formatDate(iso: string) {
     month: 'long',
     year: 'numeric',
   })
+}
+
+function ArticleSection({ section }: { section: BlogSection }) {
+  const sub = section.level === 3
+  const Heading = sub ? 'h3' : 'h2'
+  return (
+    <section className={sub ? 'mt-10' : 'mt-14'}>
+      <Heading
+        className={
+          sub
+            ? 'font-serif text-2xl text-burgundy-deep md:text-3xl'
+            : 'font-serif text-3xl text-burgundy-deep md:text-4xl'
+        }
+      >
+        {section.heading}
+      </Heading>
+      {section.image ? (
+        <img
+          src={section.image.src}
+          alt={section.image.alt}
+          className="mt-6 aspect-[16/10] w-full rounded-lg object-cover"
+          loading="lazy"
+          width={800}
+          height={500}
+        />
+      ) : null}
+      {section.table ? (
+        <div
+          className="mt-6 overflow-x-auto rounded-lg border border-burgundy/15"
+          role="region"
+          aria-label={section.heading}
+          tabIndex={0}
+        >
+          <table className="w-full min-w-[40rem] border-collapse text-left text-sm text-ink/80 md:text-base">
+            <thead className="bg-burgundy text-ivory">
+              <tr>
+                {section.table.head.map((cell, i) =>
+                  cell ? (
+                    <th key={i} scope="col" className="px-4 py-3 font-medium">
+                      {cell}
+                    </th>
+                  ) : (
+                    <td key={i} className="px-4 py-3" />
+                  ),
+                )}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-burgundy/10 bg-cream">
+              {section.table.rows.map(([label, ...cells]) => (
+                <tr key={label}>
+                  <th
+                    scope="row"
+                    className="px-4 py-3 align-top font-semibold text-burgundy-deep"
+                  >
+                    {label}
+                  </th>
+                  {cells.map((cell, i) => (
+                    <td key={i} className="px-4 py-3 align-top leading-relaxed">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      <div className="mt-5 space-y-4">
+        {section.paragraphs.map((p) => (
+          <p
+            key={p.slice(0, 40)}
+            className="text-base leading-relaxed text-ink/80 md:text-lg"
+          >
+            <RichText text={p} />
+          </p>
+        ))}
+      </div>
+      {section.bullets?.length ? (
+        <ul className="mt-5 list-disc space-y-2 pl-5 text-base text-ink/75 md:text-lg">
+          {section.bullets.map((item) => (
+            <li key={item}>
+              <RichText text={item} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {section.closing?.length ? (
+        <div className="mt-5 space-y-4">
+          {section.closing.map((p) => (
+            <p
+              key={p.slice(0, 40)}
+              className="text-base leading-relaxed text-ink/80 md:text-lg"
+            >
+              <RichText text={p} />
+            </p>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  )
 }
 
 export default function BlogPost() {
@@ -121,55 +221,15 @@ export default function BlogPost() {
           </div>
 
           {post.sections?.map((section) => (
-            <section key={section.heading} className="mt-14">
-              <h2 className="font-serif text-3xl text-burgundy-deep md:text-4xl">
-                {section.heading}
-              </h2>
-              {section.image ? (
-                <img
-                  src={section.image.src}
-                  alt={section.image.alt}
-                  className="mt-6 aspect-[16/10] w-full rounded-lg object-cover"
-                  loading="lazy"
-                  width={800}
-                  height={500}
-                />
-              ) : null}
-              <div className="mt-5 space-y-4">
-                {section.paragraphs.map((p) => (
-                  <p
-                    key={p.slice(0, 40)}
-                    className="text-base leading-relaxed text-ink/80 md:text-lg"
-                  >
-                    <RichText text={p} />
-                  </p>
-                ))}
-              </div>
-              {section.bullets?.length ? (
-                <ul className="mt-5 list-disc space-y-2 pl-5 text-base text-ink/75 md:text-lg">
-                  {section.bullets.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {section.closing?.length ? (
-                <div className="mt-5 space-y-4">
-                  {section.closing.map((p) => (
-                    <p
-                      key={p.slice(0, 40)}
-                      className="text-base leading-relaxed text-ink/80 md:text-lg"
-                    >
-                      <RichText text={p} />
-                    </p>
-                  ))}
-                </div>
-              ) : null}
-            </section>
+            <ArticleSection key={section.heading} section={section} />
           ))}
 
           {post.faqs?.length ? (
             <div className="mt-16">
-              <SectionHeading eyebrow="From this piece" title="Quick answers." />
+              <SectionHeading
+                eyebrow="From this piece"
+                title={post.faqTitle || 'Quick answers.'}
+              />
               <div className="mt-8">
                 <Accordion
                   items={post.faqs.map((item, i) => ({
@@ -180,6 +240,10 @@ export default function BlogPost() {
                 />
               </div>
             </div>
+          ) : null}
+
+          {post.closingSection ? (
+            <ArticleSection section={post.closingSection} />
           ) : null}
 
           {landingLinks.length > 0 ? (

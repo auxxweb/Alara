@@ -1,5 +1,9 @@
 export type BlogSection = {
   heading: string
+  /** 3 renders the heading as an H3 under the previous section (default 2) */
+  level?: 2 | 3
+  /** Comparison table shown before the paragraphs; first column is the row label */
+  table?: { head: string[]; rows: string[][] }
   paragraphs: string[]
   bullets?: string[]
   /** Paragraphs shown after the bullet list */
@@ -26,14 +30,178 @@ export type BlogPost = {
   relatedServiceSlugs: string[]
   /** Preferred commercial landing links for Month 1 SEO */
   relatedLandings?: { label: string; href: string }[]
-  /** Text may contain links: [label](/path) or [label](https://…) */
+  /** Text may contain links, [label](/path) or [label](https://…), and **bold** */
   body: string[]
   sections?: BlogSection[]
   faqs?: { q: string; a: string }[]
+  /** Heading above the FAQs (default “Quick answers.”) */
+  faqTitle?: string
+  /** Section shown after the FAQs */
+  closingSection?: BlogSection
   cta?: { heading: string; body: string }
 }
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'keratin-vs-smoothening-vs-nanoplastia',
+    title: 'Keratin, Smoothening or Nanoplastia: Which One Suits Your Hair?',
+    excerpt:
+      'Here’s how keratin, smoothening and nanoplastia compare, which one suits your hair type, and what to ask before you book.',
+    category: 'Hair',
+    date: '2026-12-19',
+    dateModified: '2026-12-19',
+    author: 'ALARA Team',
+    image: '/images/offers/permanent-blow-dry.jpg',
+    imageAlt: 'Stylist blow-drying a client’s long hair in a salon',
+    seoTitle: 'Keratin vs Smoothening vs Nanoplastia | Alara Salon',
+    seoDescription:
+      'Keratin, smoothening or nanoplastia? Compare results, how long each lasts and which suits your hair, with tips from Alara Salon, Kasaragod.',
+    keywords:
+      'keratin vs smoothening vs nanoplastia, nanoplastia in Kasaragod, hair smoothening in Kasaragod, keratin treatment in Kasaragod',
+    relatedServiceSlugs: ['hair-treatments'],
+    relatedLandings: [
+      { label: 'Keratin treatment in Kasaragod', href: '/keratin-treatment-kasaragod' },
+      { label: 'Hair smoothening in Kasaragod', href: '/hair-smoothening-kasaragod' },
+      { label: 'Nanoplastia in Kasaragod', href: '/nanoplastia-kasaragod' },
+    ],
+    body: [
+      'If you’re stuck on [keratin vs smoothening vs nanoplastia](/), start with how straight you want your hair to be. Keratin calms frizz and keeps most of your natural wave. Smoothening gives you properly straight hair, and the treated lengths don’t change back. Nanoplastia usually sits between the two.',
+      'Then there’s the question people often forget to mention: what has already been done to your hair? Old colour, bleach or a previous straightening can rule a treatment out, however good it looked on your cousin.',
+      'Here’s how the three compare, and what to ask before you book.',
+    ],
+    sections: [
+      {
+        heading: 'Keratin vs smoothening vs nanoplastia at a glance',
+        table: {
+          head: ['', 'Keratin', 'Smoothening', 'Nanoplastia'],
+          rows: [
+            [
+              'Main result',
+              'Less frizz, more shine',
+              'Straight, flat lengths',
+              'Smoother and noticeably straighter',
+            ],
+            [
+              'Natural wave',
+              'Mostly stays, but looser',
+              'Gone from treated hair',
+              'Reduced, depending on the product',
+            ],
+            [
+              'How long it lasts',
+              'Roughly 2 to 5 months',
+              'Until the treated hair is cut off',
+              'Often quoted as 3 to 6 months',
+            ],
+            [
+              'As it wears off',
+              'Fades gradually',
+              'New roots grow in with your own texture',
+              'Fades gradually',
+            ],
+            [
+              'Suits',
+              'Frizzy or wavy hair',
+              'Strong hair, if you want it straight every day',
+              'Thick, frizzy or curly hair',
+            ],
+          ],
+        },
+        paragraphs: [
+          'These timings are a guide. Your hair type, the product and how often you wash all change them.',
+        ],
+      },
+      {
+        heading: 'Keratin',
+        level: 3,
+        paragraphs: [
+          'A keratin treatment coats the hair with a protein-based formula, which is then sealed in with a blow dryer and flat iron. Your hair feels smoother and dries with less puffiness. If you have waves, expect softer waves rather than a straight sheet of hair.',
+        ],
+      },
+      {
+        heading: 'Smoothening',
+        level: 3,
+        paragraphs: [
+          'Smoothening uses a chemical cream to break the bonds that give hair its shape, then sets them again in a straighter position. It’s a close relative of rebonding, which normally gives a flatter, poker-straight finish.',
+          'The treated hair stays straight, but your roots keep growing in their usual texture. On curly hair, that difference can show within a few months.',
+        ],
+      },
+      {
+        heading: 'Nanoplastia',
+        level: 3,
+        paragraphs: [
+          'Nanoplastia is a newer smoothing treatment, usually based on acids and amino acids and sealed in with a flat iron. It tends to straighten more than keratin does. The name isn’t a fixed recipe, though, so two salons can both offer “nanoplastia” and use very different products.',
+        ],
+      },
+      {
+        heading: 'Which treatment suits your hair type',
+        image: {
+          src: '/images/offers/hair-botox.jpg',
+          alt: 'Close-up of frizzy, flyaway brown hair',
+        },
+        paragraphs: [
+          '**Wavy hair that puffs up in the monsoon.** Start with keratin. It deals with the frizz and still leaves some movement.',
+          '**Thick, curly hair that takes an hour to blow-dry.** Nanoplastia is worth asking about if you want it straighter without a permanent change. Choose smoothening only if you’re happy to give up your curls on the treated lengths.',
+          '**Fine or thin hair.** Go carefully. Anything that flattens the hair can make it look thinner, so a light keratin or a good conditioning treatment may suit you better.',
+          '**Coloured hair.** Tell your stylist what was used and when. Some straightening products can fade or lighten colour, so ask whether to colour before or after, and how long to leave between the two.',
+          '**Bleached, brittle or breaking hair.** Wait. Straightening chemicals and a hot iron can make the damage worse. A trim and a few weeks of repair will do more for you now.',
+          '**Hair that’s already been smoothened or rebonded.** Usually only the new growth should be treated. Going over old straightened lengths with another strong chemical is a common way to end up with breakage.',
+        ],
+      },
+      {
+        heading: 'If you’re booking for a wedding or a trip home',
+        paragraphs: [
+          'Don’t leave it to the last week. Three to four weeks before the event gives your hair time to settle, and gives your stylist time to fix anything you’re not happy with. If it’s your own wedding, speak to your makeup artist first, because very flat, slippery hair can be harder to pin into a bun or hold in curls.',
+        ],
+      },
+      {
+        heading: 'Ask what’s in the product before you book',
+        paragraphs: [
+          'All three are chemical treatments, so ask for the product name and the ingredient list. Two things are worth checking.',
+          '**Formaldehyde.** Some smoothing products contain it or release it when heated, and the fumes can irritate your eyes, nose and lungs. On a label it may appear as formalin or methylene glycol. The [US FDA’s advice](https://www.fda.gov/consumers/consumer-updates/formaldehyde-hair-smoothing-products-what-you-should-know) is to ask your stylist about it and check that the salon is well ventilated.',
+          '**Glyoxylic acid.** This is used in many formaldehyde-free products, including some sold as nanoplastia. Doctors have linked it to a small number of kidney injuries after hair straightening. A [2024 case report](https://pmc.ncbi.nlm.nih.gov/articles/PMC11328560/) counted 27 earlier published cases, and its authors recommend avoiding the ingredient.',
+          'Speak to your doctor first if you’re pregnant, breastfeeding, or have asthma or a kidney condition. Don’t have any of these treatments on a sore, cut or irritated scalp. If you feel sick, vomit or get stomach or side pain in the days afterwards, see a doctor quickly and mention the treatment.',
+        ],
+      },
+      {
+        heading: 'Looking after your hair afterwards',
+        paragraphs: [],
+        bullets: [
+          'Ask exactly when you can wash it. Some products need two or three days, while others are rinsed out the same day.',
+          'Until that first wash, keep it dry and loose. Clips, tight ties and damp hair under a hijab or helmet can leave creases.',
+          'Use a mild, sulphate-free shampoo and condition the lengths every time.',
+          'If you oil your hair, ask when you can start again. Frequent heavy oiling means more shampooing, which can wear keratin and nanoplastia off sooner.',
+          'Rinse with fresh water after the beach or a pool.',
+        ],
+      },
+    ],
+    faqTitle: 'Common questions',
+    faqs: [
+      {
+        q: 'Which lasts longest?',
+        a: 'Smoothening, because the treated hair doesn’t go back to its old shape. You’ll still need root touch-ups as new hair grows.',
+      },
+      {
+        q: 'Is nanoplastia better than keratin?',
+        a: 'It’s usually the stronger straightener, so it can be a better match for thick or curly hair. For light frizz, keratin is often enough.',
+      },
+      {
+        q: 'Will my curls come back?',
+        a: 'After keratin or nanoplastia, they normally return as the treatment fades, though heat or chemical damage can change how they look. After smoothening, only the new growth will be curly.',
+      },
+      {
+        q: 'How much does it cost in Kasaragod?',
+        a: 'Price depends on your hair’s length and thickness, and on the product. At Alara, we’ll confirm the cost before we begin.',
+      },
+    ],
+    closingSection: {
+      heading: 'Not sure yet? Send us a photo',
+      paragraphs: [
+        'Take a picture of your hair in daylight, unstyled, and WhatsApp it to Alara on [6364 401260](https://wa.me/916364401260). Tell us about any colour or straightening you’ve had in the past two years, and we’ll suggest what to consider. We’ll check your hair in person before any treatment.',
+        'You’ll find us on the 2nd floor of Mariyam Trade Centre, opposite the New Bus Stand on MG Road, Kasaragod.',
+      ],
+    },
+  },
   {
     slug: 'how-to-choose-best-salon-in-kasaragod',
     title: 'How Do You Choose the Best Salon for Your Hair and Skin Care Needs?',
